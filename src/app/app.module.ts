@@ -1,4 +1,4 @@
-import { HttpClient, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
@@ -19,21 +19,27 @@ function createTranslateLoader(http: HttpClient) {
   return new TranslateHttpLoader(http, LABELS_PATH, '.json');
 }
 
-@NgModule({ declarations: [AppComponent],
-    exports: [],
-    bootstrap: [AppComponent], imports: [BrowserModule,
-        AppRoutingModule,
-        TranslateModule.forRoot({
-            defaultLanguage: 'en',
-            loader: {
-                provide: TranslateLoader,
-                useFactory: createTranslateLoader,
-                deps: [HttpClient]
-            }
-        }),
-        ThemeModule.forRoot({
-            themes: [lightTheme, darkTheme],
-            active: Themes.LIGHT
-        }),
-        PagesModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
+@NgModule({
+  declarations: [AppComponent],
+  exports: [],
+  bootstrap: [AppComponent],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    TranslateModule.forRoot({
+      defaultLanguage: 'en',
+      loader: {
+        provide: TranslateLoader,
+        useFactory: createTranslateLoader,
+        deps: [HttpClient]
+      }
+    }),
+    ThemeModule.forRoot({
+      themes: [lightTheme, darkTheme],
+      active: Themes.LIGHT
+    }),
+    PagesModule
+  ],
+  providers: [provideHttpClient()]
+})
 export class AppModule {}
