@@ -8,7 +8,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { NavBarMobileComponent } from './nav-bar-mobile/nav-bar-mobile.component';
 import { TooltipComponent } from './tooltip/tooltip.component';
-import { StarsComponent } from './stars/stars.component';
 import { SocialsComponent } from './socials/socials.component';
 import { ProjectComponent } from './project/project.component';
 
@@ -20,7 +19,6 @@ import { ProjectComponent } from './project/project.component';
     NavBarComponent,
     NavBarMobileComponent,
     TooltipComponent,
-    StarsComponent,
     SocialsComponent,
     ProjectComponent
   ],
@@ -32,7 +30,6 @@ import { ProjectComponent } from './project/project.component';
     NavBarComponent,
     NavBarMobileComponent,
     TooltipComponent,
-    StarsComponent,
     SocialsComponent,
     ProjectComponent
   ]
