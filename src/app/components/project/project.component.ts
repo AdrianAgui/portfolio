@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { faCode, faLink } from '@fortawesome/free-solid-svg-icons';
 import { Project } from 'src/app/sections/projects/project.interface';
 
@@ -7,6 +7,7 @@ import { Project } from 'src/app/sections/projects/project.interface';
   templateUrl: './project.component.html',
   styleUrls: ['./project.component.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ProjectComponent {

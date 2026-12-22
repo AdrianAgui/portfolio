@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Themes } from 'src/app/theme/symbols';
 import { ThemeService } from 'src/app/theme/theme.service';
 
@@ -6,6 +6,7 @@ import { ThemeService } from 'src/app/theme/theme.service';
   selector: 'app-day-night-toggle',
   templateUrl: './day-night-toggle.component.html',
   styleUrls: ['./day-night-toggle.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DayNightToggleComponent {

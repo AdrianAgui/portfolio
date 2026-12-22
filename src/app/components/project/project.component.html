@@ -22,15 +22,15 @@
         }
 
         <div class="buttons__code">
-          @if (project.repositories?.frontend) {
-          <a [href]="project.repositories?.frontend" target="_blank" rel="noopener">
+          @if (project.repositories?.frontend; as url) {
+          <a [href]="url" target="_blank" rel="noopener">
             <button>
               <span>Frontend</span>&nbsp;
               <fa-icon [icon]="faCode"></fa-icon>
             </button>
           </a>
-          } @if (project.repositories?.backend) {
-          <a [href]="project.repositories?.backend" target="_blank" rel="noopener">
+          } @if (project.repositories?.backend; as url) {
+          <a [href]="url" target="_blank" rel="noopener">
             <button>
               <span>Backend</span>&nbsp;
               <fa-icon [icon]="faCode"></fa-icon>
