@@ -110,7 +110,7 @@
     "wallapop": {
       "title": "Wallapop",
       "image": "Wallapop project, with the photo, name, seller and price of each product, under the search box and the favourites button",
-      "info": "I worked hard on this technical test for a hiring process, and I'm proud of it: a second-hand marketplace styled after Wallapop. Search ignores accents and capitals, products appear as you scroll, and the favourites view is only downloaded when you open it."
+      "info": "Technical test for a hiring process: a second-hand marketplace styled after Wallapop. Search ignores accents and capitals, products appear as you scroll, and the favourites view is only downloaded when you open it."
     }
   },
   "skills": {
