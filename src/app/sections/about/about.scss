@@ -1,60 +1,69 @@
 .about {
-  position: relative;
-  padding-bottom: 200px;
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: clamp(32px, 4vw, 52px) var(--column-gap);
+}
 
-  .content {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    column-gap: 50px;
-    justify-content: center;
-    margin: 0 3rem;
-    word-wrap: break-word;
+p {
+  margin: 0;
+}
 
-    @media (max-width: 1100px) {
-      width: 100%;
-      grid-template-columns: 90%;
-      row-gap: 5rem;
-      margin: 0;
-    }
+.lead {
+  align-self: center;
+  font-size: clamp(23px, 2.4vw, 33px);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
 
-    article {
-      position: relative;
-      padding: 2rem 1.5rem;
-      border-radius: 30px;
-      box-shadow:
-        rgba(255, 255, 255, 0.1) 0px 1px 1px 0px inset,
-        rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
-        rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
-      background-color: var(--bg-color);
-      color: var(--text-color);
+// The rest runs under the heading in two columns, so no side is left empty.
+.details {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: var(--columns);
+  gap: 28px var(--column-gap);
 
-      .subtitle {
-        margin: 0;
-        font-size: 36px;
-        font-weight: inherit;
-        justify-self: center;
-        text-align: center;
-      }
+  p {
+    color: var(--muted-color);
+    font-size: 18px;
+  }
+}
 
-      .text {
-        font-size: 16px;
-        font-family: 'Poppins', Verdana, Geneva, Tahoma, sans-serif;
-        font-weight: 300;
-        margin-top: 2rem;
-        max-width: 100%;
-        word-break: break-word;
-        text-align: justify;
-      }
+.point {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 18px;
+  padding-top: 22px;
+  border-top: 2px solid var(--line-color);
+}
 
-      img {
-        position: absolute;
-        top: -30px;
-        right: 10px;
-      }
-    }
+// Same family as the icons of the headings, but only drawn: no tile and no tilt.
+svg {
+  width: 34px;
+  height: 34px;
+  // Centered on the first line of the text.
+  margin-top: -2px;
+  fill: var(--accent-text);
+}
+
+@media (max-width: 860px) {
+  .about,
+  .details {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  app-wave {
-    color: var(--bg-color);
+  .about {
+    row-gap: 24px;
+  }
+
+  .details {
+    gap: 18px;
+  }
+
+  .point {
+    gap: 16px;
+    padding-top: 0;
+    border-top: 0;
   }
 }

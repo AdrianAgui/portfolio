@@ -1,0 +1,291 @@
+.experience {
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: 28px var(--column-gap);
+  padding-block: calc(var(--slant) + var(--slant-space));
+  background: var(--surface-color);
+  clip-path: polygon(-2px var(--slant), calc(100% + 2px) 0, calc(100% + 2px) calc(100% - var(--slant)), -2px 100%);
+}
+
+.side {
+  position: sticky;
+  top: calc(var(--header-height) + 40px);
+  align-self: start;
+  // It can go down to the slanted edge, so the whole index is still in view beside the last job.
+  margin-bottom: calc(-1 * (var(--slant) + 16px));
+}
+
+// The jobs at a glance, beside their details. The one on the screen is marked like the current section in the menu.
+.index {
+  margin-top: 28px;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    position: relative;
+    width: fit-content;
+    padding: 8px 16px 8px 20px;
+    border-radius: var(--radius-s);
+    color: var(--muted-color);
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: color 0.25s;
+
+    span {
+      display: block;
+      color: var(--muted-color);
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 0;
+      width: 4px;
+      border-radius: 2px;
+      background: var(--line-color);
+      transition: background-color 0.25s;
+    }
+
+    &:hover,
+    &[aria-current] {
+      color: var(--text-color);
+    }
+
+    // Only the job on the screen gets the bar.
+    &[aria-current]::before {
+      background: var(--accent-color);
+    }
+  }
+}
+
+// A line that is drawn while you scroll, with a stop for each job.
+ol {
+  position: relative;
+  // The line hangs to the left, so the cards start with the rest of the right sides.
+  margin: 0 0 0 -48px;
+  padding: 0;
+  list-style: none;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 34px;
+    bottom: 34px;
+    left: 8px;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--line-color);
+  }
+
+  &::after {
+    background: var(--accent-color);
+    transform-origin: top;
+  }
+
+  > li {
+    position: relative;
+    padding-left: 48px;
+    // Some air between the header and the card when the index jumps to it.
+    scroll-margin-top: calc(var(--header-height) + 24px);
+
+    & + li {
+      margin-top: 28px;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 0;
+      z-index: 1;
+      width: 20px;
+      height: 20px;
+      border: 4px solid var(--accent-color);
+      border-radius: 50%;
+      background: var(--surface-color);
+      transition: transform 0.3s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    }
+
+    &:hover::before,
+    &.current::before {
+      background: var(--accent-color);
+    }
+
+    &:hover::before {
+      transform: scale(1.35);
+    }
+
+    &.current::after {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      animation: ping 2.4s ease-out infinite;
+    }
+  }
+}
+
+article {
+  padding: 24px clamp(20px, 2.4vw, 32px) 26px;
+  border-radius: var(--radius-l);
+  background: var(--card-color);
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+
+  li:hover & {
+    box-shadow: var(--shadow);
+    transform: translateX(10px);
+  }
+}
+
+h3 {
+  margin: 0;
+  font-size: clamp(24px, 2.3vw, 31px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+p {
+  margin: 12px 0 0;
+  color: var(--muted-color);
+}
+
+.role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-top: 4px;
+  color: var(--accent-text);
+  font-weight: 700;
+
+  span {
+    color: var(--muted-color);
+    font-weight: 400;
+  }
+}
+
+.highlights {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    margin-top: 9px;
+    padding-left: 22px;
+    line-height: 1.5;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0.62em;
+      left: 0;
+      width: 10px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--accent-color);
+    }
+  }
+}
+
+.techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 860px) {
+  .experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    position: static;
+    margin-bottom: 0;
+  }
+
+  .index {
+    display: none;
+  }
+
+  ol {
+    margin-left: 0;
+
+    > li {
+      padding-left: 34px;
+
+      & + li {
+        margin-top: 16px;
+      }
+    }
+  }
+
+  article {
+    padding: 18px 18px 20px;
+  }
+
+  p {
+    margin-top: 10px;
+  }
+
+  .role {
+    margin-top: 4px;
+  }
+
+  .techs {
+    margin-top: 14px;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    ol::after {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 60% exit 0%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ol > li.current::after {
+    animation: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.6;
+  }
+  70%,
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}

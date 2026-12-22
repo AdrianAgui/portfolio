@@ -7,6 +7,7 @@ It is live at [adrianagui.vercel.app](https://adrianagui.vercel.app).
 
 Angular 22 with standalone components, signals and no zone.js.
 Texts are in English and Spanish, with ngx-translate.
+The contact form sends messages by email through [Web3Forms](https://web3forms.com).
 
 ## Commands
 
@@ -21,10 +22,10 @@ npm run check    # lint and production build
 ## Structure
 
 ```
-public/          images, icons and translations (i18n/en.json, i18n/es.json)
+public/          images and translations (i18n/en.json, i18n/es.json)
 src/app/
   core/          theme and language state, browser storage
-  data/          content: profile, projects and skills
+  data/          content: profile, experience, projects and skills
   layout/        header, menus, footer and floating links
   sections/      one folder per section of the page
   shared/        small reusable components

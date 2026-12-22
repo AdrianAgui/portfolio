@@ -1,24 +1,48 @@
 .projects {
-  position: relative;
-  padding-bottom: 150px;
+  // Chips on the dark block.
+  --chip-color: rgb(255 255 255 / 0.12);
+  --chip-text: #fff;
+  --brand-min-light: 0.8;
+  --intro-color: var(--on-ink-muted);
 
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  padding-block: calc(var(--slant) + var(--slant-space));
+  background: var(--ink-color);
+  color: #fff;
+  clip-path: polygon(-2px var(--slant), calc(100% + 2px) 0, calc(100% + 2px) calc(100% - var(--slant)), -2px 100%);
+}
 
-  .projects-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--column-gap);
+  margin: clamp(24px, 4vw, 52px) 0 clamp(24px, 3.4vw, 44px);
+  padding: 0;
+  list-style: none;
+}
 
-    hr {
-      width: 50%;
-      margin: 6rem 0;
-    }
+.all {
+  border-radius: var(--radius-s);
+  font-weight: 700;
+  text-decoration-color: var(--accent-color);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 
-    .in-progress {
-      margin: 0.83em 0;
-      font-size: 1.5em;
-      font-weight: 700;
-    }
+  app-icon {
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+
+  &:hover app-icon {
+    transform: translateX(5px);
+  }
+}
+
+@media (min-width: 800px) {
+  ul {
+    grid-template-columns: var(--columns);
+  }
+
+  .featured {
+    grid-column: 1 / -1;
   }
 }

@@ -14,13 +14,24 @@
 
 <div id="mobile-menu" class="sidenav" [class.open]="isOpen()" [inert]="!isOpen()">
   <nav class="menu-items">
-    @for (item of items; track item.id) {
-      <a [href]="item.href" (click)="close()">{{ 'navbar.' + item.id | translate }}</a>
+    @for (item of items; track item) {
+      <a [appSectionLink]="item" [attr.aria-current]="item === current() ? 'true' : null" (followed)="close()">
+        {{ 'navbar.' + item | translate }}
+      </a>
     }
   </nav>
 
+  <div class="contact">
+    <a [href]="'mailto:' + email">{{ email }}</a>
+    @for (link of links; track link.name) {
+      <a class="social" [attr.aria-label]="link.name" [href]="link.url" target="_blank" rel="noopener">
+        <app-icon [icon]="link.icon" />
+      </a>
+    }
+  </div>
+
   <div class="options">
-    <app-lang-picker />
+    <app-lang-picker [above]="true" />
     <app-theme-toggle />
   </div>
 </div>

@@ -1,14 +1,13 @@
-<section id="projects" class="projects">
-  <h2 class="section-title">{{ 'projects.title' | translate }}</h2>
+<section id="projects" tabindex="-1" aria-labelledby="projects-title" class="projects">
+  <app-section-heading class="reveal" icon="projects" [text]="'projects.title' | translate" [intro]="'projects.intro' | translate" />
 
-  <div class="projects-grid">
+  <ul>
     @for (project of projects; track project.id) {
-      <app-project-card [project]="project" />
-      <hr />
+      <li class="reveal" [class.featured]="project.featured">
+        <app-project-card [project]="project" [eager]="$index < 2" />
+      </li>
     }
+  </ul>
 
-    <p class="in-progress">{{ 'projects.inProgress' | translate }} 👨‍💻</p>
-  </div>
-
-  <app-wave />
+  <a class="all" [href]="github" target="_blank" rel="noopener">{{ 'projects.all' | translate }} <app-icon [icon]="faArrowRight" /></a>
 </section>

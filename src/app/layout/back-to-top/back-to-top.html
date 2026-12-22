@@ -1,7 +1,5 @@
-@if (isVisible()) {
-  <a href="#" class="link-top" [attr.aria-label]="'navbar.top' | translate">
-    <div class="arrow">
-      <app-icon [icon]="faArrowUp" />
-    </div>
+@if (inFooter() || isVisible()) {
+  <a appSectionLink="home" class="link-top" [class.floating]="!inFooter()" [attr.aria-label]="'navbar.top' | translate">
+    <app-icon [icon]="faArrowUp" />
   </a>
 }

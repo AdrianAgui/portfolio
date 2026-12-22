@@ -7,10 +7,11 @@
   padding: 0;
   border: 0;
   background: none;
+  color: inherit;
   cursor: pointer;
 
   span {
-    background: var(--text-color);
+    background: currentColor;
     border-radius: 10px;
     height: 4px;
     margin: 4px 0;
@@ -47,14 +48,16 @@
 }
 
 .sidenav {
+  display: flex;
+  flex-direction: column;
   height: 100%;
   width: 0;
   position: fixed;
   top: 0;
   left: 0;
-  background-color: var(--bg-color);
+  background-color: var(--ink-color);
   overflow-x: hidden;
-  padding-top: 60px;
+  padding-top: calc(var(--header-height) - 14px);
   transition: 0.5s;
 
   &.open {
@@ -62,26 +65,92 @@
   }
 
   .menu-items {
-    height: 80%;
+    flex: 1 0 auto;
+    padding-bottom: 24px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
   }
 
+  .contact,
   .options {
     display: flex;
+    align-items: center;
+    margin: 0 max(5vw, 20px);
+  }
+
+  .contact {
+    padding-bottom: 14px;
+  }
+
+  .options {
     justify-content: space-between;
-    padding: 0 4rem;
-    margin-top: 1rem;
+    padding: 14px 0 20px;
+    border-top: 1px solid var(--ink-line);
+  }
+
+  // Its button has some padding: the word lines up with the address.
+  app-lang-picker {
+    margin-left: -8px;
   }
 }
 
-.sidenav a {
-  display: block;
-  padding: 16px;
+a {
+  border-radius: var(--radius-s);
+  color: inherit;
+  font-weight: 700;
+}
+
+.menu-items a {
+  position: relative;
+  padding: 7px 16px;
+  font-size: 29px;
+  line-height: 1.4;
   text-decoration: none;
-  font-size: 32px;
-  color: var(--text-color);
-  transition: 0.3s;
+
+  // Same mark as in the menu of the wide screens.
+  &[aria-current]::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    bottom: 5px;
+    left: 16px;
+    height: 3px;
+    background: var(--accent-color);
+  }
+}
+
+// Everything at a glance on the shortest phones.
+@media (max-height: 640px) {
+  .menu-items a {
+    padding-block: 5px;
+    font-size: 25px;
+  }
+}
+
+.contact a {
+  text-decoration-color: var(--accent-color);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+
+  // The address on one side, like the language below, and the icons on the other.
+  &:first-child {
+    margin-right: auto;
+    padding: 9px 0;
+  }
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
+  line-height: 1;
+
+  // The logo, and not the space around it, ends level with the switch below.
+  &:last-child {
+    margin-right: -6px;
+  }
 }

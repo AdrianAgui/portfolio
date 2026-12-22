@@ -1,22 +1,27 @@
-<div class="nav-wrapper">
-  <div class="sl-nav">
-    <ul>
+<button
+  #trigger
+  type="button"
+  class="current"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-label]="('navbar.language' | translate) + ': ' + names[current()]"
+  (click)="toggle()"
+>
+  {{ names[current()] }}
+  <app-icon [icon]="faAngleDown" />
+</button>
+
+@if (isOpen()) {
+  <ul [class.above]="above()">
+    @for (option of languages; track option) {
       <li>
-        <button type="button" class="current" aria-haspopup="true">
-          {{ 'languages.' + language.current() | translate }}&nbsp;<app-icon [icon]="faAngleDown" />
-        </button>
-        <div class="triangle"></div>
-        <ul>
-          @for (option of languages; track option) {
-            <li>
-              <button type="button" [class.active]="option === language.current()" (click)="language.select(option)">
-                <i class="sl-flag" [class]="'flag-' + option"></i>
-                <span>{{ 'languages.' + option | translate }}</span>
-              </button>
-            </li>
+        <button #option type="button" [lang]="option" [attr.aria-current]="option === current() ? 'true' : null" (click)="select(option)">
+          <i class="flag" [class]="option"></i>
+          {{ names[option] }}
+          @if (option === current()) {
+            <app-icon [icon]="faCheck" />
           }
-        </ul>
+        </button>
       </li>
-    </ul>
-  </div>
-</div>
+    }
+  </ul>
+}

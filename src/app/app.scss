@@ -1,0 +1,22 @@
+// The sticky header needs a block parent as tall as the whole page.
+:host {
+  display: block;
+}
+
+// First stop of the keyboard. Out of sight until it gets the focus.
+.skip-link {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  z-index: 200;
+  padding: 12px 20px;
+  border-radius: var(--radius-m);
+  background: var(--accent-color);
+  color: var(--on-accent-color);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:not(:focus) {
+    transform: translateY(-100px);
+  }
+}

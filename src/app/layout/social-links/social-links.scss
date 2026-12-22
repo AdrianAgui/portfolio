@@ -1,61 +1,49 @@
 .social {
   position: fixed;
-  width: 60px;
-  z-index: 99;
-  top: 150px;
+  bottom: 24px;
+  left: 0;
+  z-index: 90;
 
-  @media (max-width: 900px) {
-    display: none; // Would cover the text: the contact section has the same links.
+  // Would cover the text: the contact section has the same links.
+  @media (max-width: 1240px) {
+    display: none;
   }
 }
 
-.social ul {
+ul {
+  margin: 0;
   padding: 0;
-  -webkit-transform: translate(-255px, 0);
-  -moz-transform: translate(-255px, 0);
-  -ms-transform: translate(-255px, 0);
-  -o-transform: translate(-255px, 0);
-  transform: translate(-255px, 0);
+  list-style: none;
 }
 
-.social ul li {
-  display: block;
-  font-family: 'Poppins', Verdana, Geneva, Tahoma, sans-serif;
-  font-size: 16px;
-  margin: 5px;
-  background: rgba(0, 0, 0, 0.36);
-  width: 300px;
-  text-align: right;
-  padding: 5px;
-  -webkit-border-radius: 0 30px 30px 0;
-  -moz-border-radius: 0 30px 30px 0;
+li {
+  width: 180px;
+  margin: 5px 0;
+  padding: 6px 0;
   border-radius: 0 30px 30px 0;
-  -webkit-transition: all 0.5s;
-  -moz-transition: all 0.5s;
-  -ms-transition: all 0.5s;
-  -o-transition: all 0.5s;
-  transition: all 0.5s;
+  background: #000;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18);
+  text-align: right;
+  transform: translateX(-132px);
+  transition: transform 0.5s;
 
-  a {
-    color: #fff;
-    text-decoration: none;
+  &:hover,
+  &:focus-within {
+    transform: translateX(-30px);
   }
 }
 
-.social ul li:hover {
-  -webkit-transform: translate(90px, 0);
-  -moz-transform: translate(90px, 0);
-  -ms-transform: translate(90px, 0);
-  -o-transform: translate(90px, 0);
-  transform: translate(90px, 0);
-  background: rgba(255, 255, 255, 0.4);
+a {
+  display: block;
+  // Only seen in the focus ring.
+  border-radius: 0 30px 30px 0;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.social ul li:hover a {
-  color: #000;
-}
-
-.social ul li app-icon {
+app-icon {
   margin: 0 11px;
-  font-size: 30px;
+  font-size: 24px;
+  vertical-align: middle;
 }

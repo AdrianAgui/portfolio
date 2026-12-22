@@ -1,45 +1,118 @@
-<section id="contact" class="contact">
-  <h2 class="section-title">{{ 'contact.title' | translate }}</h2>
+<section id="contact" tabindex="-1" aria-labelledby="contact-title" class="contact">
+  <div class="reveal">
+    <app-section-heading icon="contact" [text]="'contact.title' | translate" />
 
-  <div class="socials-container">
+    <p class="invite">{{ 'contact.invite' | translate }}</p>
+
     <div class="socials">
       @for (link of links; track link.name) {
-        <a class="circle-link" [title]="link.name" [href]="link.url" target="_blank" rel="noopener">
-          <span class="circle-icon">
-            <app-icon [icon]="link.icon" />
-          </span>
+        <a [attr.aria-label]="link.name" [title]="link.name" [href]="link.url" target="_blank" rel="noopener">
+          <app-icon [icon]="link.icon" />
         </a>
       }
     </div>
+
+    <a class="email" [href]="'mailto:' + email">{{ email }}</a>
   </div>
 
-  <div class="contact-container">
-    <div class="card">
-      <form [action]="formUrl" method="POST">
-        <div class="form__row">
-          <div class="form__group field">
-            <input type="text" class="form__field" placeholder="Name" name="name" id="name" autocomplete="name" required />
-            <label for="name" class="form__label">{{ 'contact.name' | translate }}</label>
-          </div>
-
-          <div class="form__group field">
-            <input type="email" class="form__field" placeholder="Email" name="email" id="email" autocomplete="email" required />
-            <label for="email" class="form__label">{{ 'contact.mail' | translate }}</label>
+  <div class="reveal">
+    @if (status() !== 'sent') {
+      <form #form novalidate (submit)="send($event)" (focusout)="onBlur($event)" (input)="onInput($event)">
+        <div class="field">
+          <input
+            type="text"
+            placeholder=" "
+            name="name"
+            id="name"
+            [attr.aria-invalid]="errors().name ? 'true' : null"
+            [attr.aria-describedby]="errors().name ? 'name-error' : null"
+            autocomplete="name"
+            required
+          />
+          <label for="name">{{ 'contact.name' | translate }}</label>
+          <div class="hint">
+            @if (errors().name; as error) {
+              <p class="field-error" id="name-error">
+                <app-icon [icon]="faCircleExclamation" />
+                {{ 'contact.errors.name.' + error | translate }}
+              </p>
+            }
           </div>
         </div>
 
-        <div class="form__row">
-          <div class="form__group field">
-            <textarea class="form__field form__textarea" placeholder="Message" name="message" id="message" required></textarea>
-            <label for="message" class="form__label">{{ 'contact.msg' | translate }}</label>
+        <div class="field">
+          <input
+            type="email"
+            pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}"
+            placeholder=" "
+            name="email"
+            id="email"
+            [attr.aria-invalid]="errors().email ? 'true' : null"
+            [attr.aria-describedby]="errors().email ? 'email-error' : null"
+            autocomplete="email"
+            required
+          />
+          <label for="email">{{ 'contact.mail' | translate }}</label>
+          <div class="hint">
+            @if (errors().email; as error) {
+              <p class="field-error" id="email-error">
+                <app-icon [icon]="faCircleExclamation" />
+                {{ 'contact.errors.email.' + error | translate }}
+              </p>
+            }
           </div>
         </div>
 
-        <button type="submit">
+        <div class="field">
+          <textarea
+            placeholder=" "
+            name="message"
+            id="message"
+            [attr.aria-invalid]="errors().message ? 'true' : null"
+            [attr.aria-describedby]="errors().message ? 'message-error' : null"
+            rows="3"
+            required
+          ></textarea>
+          <label for="message">{{ 'contact.msg' | translate }}</label>
+          <div class="hint">
+            @if (errors().message; as error) {
+              <p class="field-error" id="message-error">
+                <app-icon [icon]="faCircleExclamation" />
+                {{ 'contact.errors.message.' + error | translate }}
+              </p>
+            }
+          </div>
+        </div>
+
+        <input class="trap" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <button type="submit" [class.sending]="status() === 'sending'" [attr.aria-disabled]="status() === 'sending'">
           <app-icon [icon]="faPaperPlane" />
-          <span>{{ 'contact.send' | translate }}</span>
+          <span>{{ (status() === 'sending' ? 'contact.sending' : 'contact.send') | translate }}</span>
         </button>
       </form>
+    }
+
+    <!-- Always in the page, so screen readers announce what appears inside. -->
+    <div aria-live="polite">
+      @switch (status()) {
+        @case ('sent') {
+          <div class="sent">
+            <svg aria-hidden="true" viewBox="0 0 52 52">
+              <circle cx="26" cy="26" r="24" />
+              <path d="M15 27l8 8 15-17" />
+            </svg>
+            <h3>{{ 'contact.sent.title' | translate }}</h3>
+            <p>{{ 'contact.sent.text' | translate }}</p>
+            <button type="button" (click)="writeAnother()">{{ 'contact.sent.another' | translate }}</button>
+          </div>
+        }
+        @case ('error') {
+          <p class="error">
+            {{ 'contact.error' | translate }} <a [href]="'mailto:' + email">{{ email }}</a>
+          </p>
+        }
+      }
     </div>
   </div>
 </section>

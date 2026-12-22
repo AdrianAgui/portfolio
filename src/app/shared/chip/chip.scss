@@ -1,0 +1,21 @@
+:host {
+  --brand: var(--chip-text);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  background: var(--chip-color);
+  color: var(--chip-text);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+app-brand-icon {
+  // Brand colors that are too dark for the background get lighter, and keep their hue.
+  color: oklch(from var(--brand) max(l, var(--brand-min-light)) c h);
+  font-size: 17px;
+}

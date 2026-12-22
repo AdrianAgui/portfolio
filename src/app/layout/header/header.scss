@@ -1,59 +1,69 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: block;
+}
+
 .header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  height: var(--header-height);
+  padding: 0 max(5vw, 20px, (100vw - 1240px) / 2);
+  background-color: var(--ink-color);
+  color: #fff;
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
 
-  min-height: 15vh;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  // At the top it is one piece with the hero. From there on, a thin line and a shadow tell it from what goes under.
+  &.scrolled {
+    background-color: var(--header-color);
+    box-shadow:
+      0 1px 0 var(--ink-line),
+      0 10px 28px rgb(0 0 0 / 0.28);
+  }
+}
 
-  padding: 0 3rem;
-  background-color: var(--bg-color);
-  color: var(--text-color);
+.logo {
+  font-size: 58px;
+  line-height: 1;
+  font-family: 'Gochi Hand', cursive;
+  transform: rotate(-10deg);
+  transition: transform 0.3s cubic-bezier(0.68, -0.6, 0.32, 1.6);
 
-  @media (max-width: 900px) {
-    min-height: 10vh;
-    padding: 0 2rem;
+  &:hover {
+    transform: rotate(6deg) scale(1.08);
   }
 
-  .logo {
-    font-size: 64px;
-    font-family: 'Gochi Hand', cursive;
-    font-weight: 300;
-    transform: rotate(-10deg);
-
-    @media (max-width: 900px) {
-      font-size: 54px;
-    }
-
-    a {
-      color: inherit;
-    }
+  a {
+    color: var(--accent-color);
+    text-decoration-thickness: 4px;
   }
+}
 
-  .navbar {
-    &-mobile {
-      display: none;
-      @media (max-width: 767px) {
-        display: flex;
-      }
-    }
-  }
+.menu {
+  margin-left: auto;
+}
 
-  .menu {
-    display: none;
-    @media (min-width: 768px) {
-      display: block;
-    }
-  }
+.options {
+  display: flex;
+  align-items: center;
+  margin-left: 28px;
+}
 
+.navbar-mobile {
+  display: none;
+  margin-left: auto;
+}
+
+@media (max-width: 1140px) {
+  .menu,
   .options {
     display: none;
-    align-items: center;
+  }
 
-    @media (min-width: 768px) {
-      display: flex;
-    }
+  .navbar-mobile {
+    display: flex;
   }
 }

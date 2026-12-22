@@ -1,0 +1,79 @@
+.studies {
+  display: grid;
+  grid-template-columns: var(--columns);
+  gap: 24px var(--column-gap);
+}
+
+ul {
+  display: grid;
+  gap: clamp(12px, 1.2vw, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// Certificates: a ribbon that drops on hover.
+article {
+  position: relative;
+  padding: 20px 84px 22px clamp(20px, 2.4vw, 32px);
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--surface-color);
+  transition:
+    transform 0.35s,
+    box-shadow 0.35s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 32px;
+    width: 28px;
+    height: 58px;
+    background: var(--accent-color);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    transform: translateY(-14px);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  &:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+
+    &::after {
+      transform: none;
+    }
+  }
+}
+
+h3 {
+  margin: 2px 0 6px;
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0;
+  font-weight: 700;
+
+  span {
+    color: var(--muted-color);
+    font-weight: 400;
+  }
+}
+
+.level {
+  color: var(--accent-text);
+  font-size: 16px;
+}
+
+@media (max-width: 860px) {
+  .studies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

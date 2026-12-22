@@ -1,13 +1,17 @@
 import { Component, DOCUMENT, effect, inject, signal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
+import { EMAIL, SOCIAL_LINKS } from '../../data/profile';
+import { Icon } from '../../shared/icon/icon';
+import { SectionLink } from '../../shared/section-link/section-link';
+import { CurrentSection } from '../current-section';
 import { LangPicker } from '../lang-picker/lang-picker';
-import { NAV_ITEMS } from '../nav-items';
+import { HOME, NAV_ITEMS } from '../nav-items';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
 @Component({
   selector: 'app-mobile-menu',
-  imports: [LangPicker, ThemeToggle, TranslatePipe],
+  imports: [Icon, LangPicker, SectionLink, ThemeToggle, TranslatePipe],
   templateUrl: './mobile-menu.html',
   styleUrl: './mobile-menu.scss',
   host: { '(document:keydown.escape)': 'close()' }
@@ -15,7 +19,10 @@ import { ThemeToggle } from '../theme-toggle/theme-toggle';
 export class MobileMenu {
   private readonly document = inject(DOCUMENT);
 
-  protected readonly items = NAV_ITEMS;
+  protected readonly items = [HOME, ...NAV_ITEMS];
+  protected readonly current = inject(CurrentSection).id;
+  protected readonly links = SOCIAL_LINKS;
+  protected readonly email = EMAIL;
   protected readonly isOpen = signal(false);
 
   constructor() {

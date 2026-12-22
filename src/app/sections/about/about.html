@@ -1,15 +1,17 @@
-<section id="about" class="about">
-  <h2 class="section-title">{{ 'about.title' | translate }}</h2>
+<section id="about" tabindex="-1" aria-labelledby="about-title" class="about">
+  <app-section-heading class="reveal" icon="about" [text]="'about.title' | translate" />
 
-  <div class="content">
-    @for (card of cards; track card.id) {
-      <article>
-        <h3 class="subtitle">{{ 'about.' + card.id + '.title' | translate }}</h3>
-        <div class="text" [innerHTML]="'about.' + card.id + '.text' | translate: { age, experience }"></div>
-        <img [ngSrc]="card.image" width="64" height="64" alt="" />
-      </article>
+  <p class="lead reveal">{{ 'about.origin' | translate }}</p>
+
+  <div class="details">
+    @for (point of points; track point) {
+      <div class="point reveal">
+        <svg aria-hidden="true" viewBox="0 0 256 256">
+          <path [attr.d]="icons[point].tone" opacity="0.3" />
+          <path [attr.d]="icons[point].line" />
+        </svg>
+        <p>{{ 'about.' + point | translate }}</p>
+      </div>
     }
   </div>
-
-  <app-wave />
 </section>

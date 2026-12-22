@@ -1,15 +1,52 @@
-.link-top {
-  color: var(--primary-color);
+.floating {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.28);
+  animation: appear 0.25s ease-out;
+}
 
-  .arrow {
-    position: fixed;
-    bottom: 0;
-    right: 0;
-    z-index: 99;
-    padding: 12px 14px;
-    margin: 32px;
-    font-size: 18px;
-    border-radius: 10%;
-    background: black;
+.link-top {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-m);
+  background: var(--accent-color);
+  color: var(--on-accent-color);
+  font-size: 16px;
+  transition:
+    transform 0.3s,
+    background-color 0.2s;
+
+  &:hover {
+    background: #fff;
+    transform: translateY(-4px);
+
+    app-icon {
+      display: block;
+      animation: hop 0.5s ease-out;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating,
+  .link-top:hover app-icon {
+    animation: none;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateY(-5px);
   }
 }

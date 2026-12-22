@@ -1,52 +1,219 @@
+// The palette is two hues, almost opposite on the color wheel: petrol and apricot.
+// Everything else derives from them in OKLCH, where equal lightness looks equally light.
+// Day and night share the hues and swap the lightness: petrol goes from medium to deep, and
+// the small colored texts go from petrol on white to apricot on petrol.
 :root {
-  --bg-color: #f6f7f9;
-  --text-color: #36383b;
-  --primary-color: #d94f5c;
+  color-scheme: light;
+
+  --main-hue: 210;
+  --main-chroma: 0.075;
+  --accent-hue: 62;
+  --accent-chroma: 0.135;
+
+  // One scale for every corner: small pieces, controls and windows, and cards.
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+
+  --slant: 5vw;
+  // Space above and below the sections, and between a slanted edge and what it holds.
+  --section-space: clamp(56px, 8vw, 112px);
+  --slant-space: 56px;
+  // Every section starts its right side on the same line, the middle of the page.
+  --columns: repeat(2, minmax(0, 1fr));
+  --column-gap: clamp(20px, 2vw, 28px);
+  --header-height: 84px;
+
+  // Large blocks: hero, projects and contact.
+  --ink-color: oklch(0.4 var(--main-chroma) var(--main-hue));
+  --ink-end: oklch(0.47 var(--main-chroma) var(--main-hue));
+  --ink-fill: linear-gradient(var(--ink-color), var(--ink-end));
+  --on-ink-muted: oklch(0.9 0.025 var(--main-hue));
+  // The header once the page moves under it: a bit deeper than the blocks, so it never melts into them.
+  --header-color: oklch(0.35 var(--main-chroma) var(--main-hue));
+  --ink-line: rgb(255 255 255 / 0.2);
+  --monogram-color: oklch(0.8 0.09 var(--main-hue) / 0.16);
+  --halo-color: oklch(0.95 0.03 var(--main-hue) / 0.6);
+
+  --accent-color: oklch(0.82 var(--accent-chroma) var(--accent-hue));
+  --on-accent-color: oklch(0.25 0.045 var(--main-hue));
+
+  // Reads well on the dark blocks, where the form is.
+  --error-color: oklch(0.88 0.075 20);
+
+  // Page.
+  --bg-color: #fff;
+  --surface-color: oklch(0.97 0.01 var(--main-hue));
+  --card-color: #fff;
+  --text-color: oklch(0.25 0.03 var(--main-hue));
+  --muted-color: oklch(0.48 0.03 var(--main-hue));
+  --line-color: oklch(0.88 0.02 var(--main-hue));
+  --accent-text: oklch(0.45 var(--main-chroma) var(--main-hue));
+  --stars: 0;
+  --chip-color: var(--surface-color);
+  --chip-text: var(--text-color);
+  // Minimum OKLCH lightness of the logos in the chips.
+  --brand-min-light: 0;
+  --shadow: 0 14px 34px oklch(0.25 0.04 var(--main-hue) / 0.15);
+
+  // Browser windows around the screenshots.
+  --window-color: oklch(0.3 0.025 var(--main-hue));
+  --window-field: oklch(0.23 0.02 var(--main-hue));
+  --window-text: oklch(0.85 0.02 var(--main-hue));
 
   &[data-theme='dark'] {
-    --bg-color: #36383b;
-    --text-color: #fff;
-    --primary-color: #1e90ff;
+    color-scheme: dark;
+
+    --ink-color: oklch(0.24 calc(var(--main-chroma) * 0.7) var(--main-hue));
+    --ink-end: oklch(0.33 calc(var(--main-chroma) * 0.9) var(--main-hue));
+    --on-ink-muted: oklch(0.8 0.025 var(--main-hue));
+    --header-color: oklch(0.2 calc(var(--main-chroma) * 0.55) var(--main-hue));
+    --monogram-color: oklch(0.8 0.09 var(--main-hue) / 0.1);
+    --halo-color: oklch(0.88 0.05 var(--main-hue) / 0.5);
+    --accent-color: oklch(0.84 calc(var(--accent-chroma) * 0.9) var(--accent-hue));
+
+    --bg-color: oklch(0.17 0.02 var(--main-hue));
+    --surface-color: oklch(0.205 0.025 var(--main-hue));
+    --card-color: oklch(0.26 0.032 var(--main-hue));
+    --text-color: oklch(0.96 0.008 var(--main-hue));
+    --muted-color: oklch(0.77 0.025 var(--main-hue));
+    --line-color: oklch(0.36 0.035 var(--main-hue));
+    --accent-text: var(--accent-color);
+    --stars: 1;
+    --chip-color: oklch(0.32 0.035 var(--main-hue));
+    --brand-min-light: 0.76;
+    --shadow: 0 14px 34px rgb(0 0 0 / 0.45);
   }
+}
+
+// Phones: one column, so the page is long. Less air around the texts, never less text.
+@media (max-width: 760px) {
+  :root {
+    --section-space: 44px;
+    --slant-space: 36px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
-
   @media (prefers-reduced-motion: reduce) {
     scroll-behavior: auto;
   }
 }
 
-// Leaves room for the sticky header when jumping to a section.
-section {
-  scroll-margin-top: 20vh;
-
-  @media (max-width: 900px) {
-    scroll-margin-top: 10vh;
-  }
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font:
+    17px/1.6 'Schibsted Grotesk',
+    Helvetica,
+    Arial,
+    sans-serif;
 }
 
-html body {
-  margin: 0;
-  height: 100%;
-  font-family: 'Poiret One', 'Lucida Sans', Geneva, Verdana, sans-serif;
-  font-weight: 600;
+// Avoids a lonely word in the last line.
+h2,
+h3,
+h4,
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
 }
 
 b {
   font-weight: 700;
 }
 
-.section-title {
-  margin: 0 2rem 2rem;
-  padding: 3rem 0;
-  text-align: center;
-  font-size: 64px;
-  font-weight: inherit;
-  font-family: 'Supermercado One', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+// One focus ring for everything: a dark band for light backgrounds and an apricot one for dark backgrounds.
+// The fields of the form are the exception, their underline and label already show the focus.
+:focus-visible:not([tabindex='-1'], .field *) {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px oklch(0.2 0.03 var(--main-hue)) !important;
+}
 
-  @media (max-width: 900px) {
-    margin-bottom: 0;
+// Sections and <main> take the focus when a link jumps to them, to go on from there with the keyboard.
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+// Every section shares the same gutters and content width.
+// The ones with slanted edges are cut 2px beyond their sides: cut right on them, a pale line shows at some zoom levels.
+section {
+  padding: var(--section-space) max(5vw, 20px, (100vw - 1240px) / 2);
+}
+
+// Room for the sticky header when jumping to a section, or with the keyboard to something hidden under it.
+// It is not a scroll-padding of the page: the header itself would be out of it, and each Tab along the menu would scroll.
+section {
+  scroll-margin-top: calc(var(--header-height) - 1px);
+}
+
+main :is(a, button, input, textarea) {
+  scroll-margin-block: calc(var(--header-height) + 24px) 24px;
+}
+
+// The top of the page, with nothing hidden under the header.
+#home,
+#main {
+  scroll-margin-top: var(--header-height);
+}
+
+// ---------- Motion ----------
+
+// Content rises into place as it enters the screen. Pure CSS: where it is not supported, nothing is hidden.
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+// The new theme opens as a circle from the switch. See ThemeStore.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 0.6s ease-in-out;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(var(--theme-radius) at var(--theme-x) var(--theme-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

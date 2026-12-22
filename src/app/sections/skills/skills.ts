@@ -1,20 +1,17 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
-import { MAIN_SKILLS, OTHER_SKILLS } from '../../data/skills';
-import { Tooltip } from '../../shared/tooltip/tooltip';
-import { Wave } from '../../shared/wave/wave';
+import { FEATURED_SKILLS, SKILL_GROUPS } from '../../data/skills';
+import { BrandIcon } from '../../shared/brand-icon/brand-icon';
+import { SectionHeading } from '../../shared/section-heading/section-heading';
 
 @Component({
   selector: 'app-skills',
-  imports: [Tooltip, TranslatePipe, Wave],
+  imports: [BrandIcon, SectionHeading, TranslatePipe],
   templateUrl: './skills.html',
   styleUrl: './skills.scss'
 })
 export class Skills {
-  /** Each id is a key under `skills` in the translation files. */
-  protected readonly groups = [
-    { id: 'main', skills: MAIN_SKILLS },
-    { id: 'other', skills: OTHER_SKILLS }
-  ];
+  protected readonly featured = FEATURED_SKILLS;
+  protected readonly groups = SKILL_GROUPS;
 }

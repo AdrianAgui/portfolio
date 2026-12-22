@@ -1,31 +1,36 @@
-<section class="home">
-  <div class="content">
-    <div class="col1">
-      <h1 class="title" aria-label="Adrián Aguirre, Software Engineer">
-        <span class="letter">Æ</span>
-        <span class="type" style="--n: 31">drian Aguirre Software Engineer</span>
-      </h1>
+<section id="home" tabindex="-1" aria-labelledby="home-title" class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <span class="monogram" aria-hidden="true">Æ</span>
 
-      <div class="contact-container">
-        <a class="contact-button" [href]="'mailto:' + email" target="_blank">
-          <span>{{ 'home.contact' | translate }}</span>
-          <div class="icon">
-            <app-icon class="icon-envelope" [icon]="faEnvelope" />
-          </div>
-        </a>
-      </div>
-    </div>
+  <div class="intro">
+    <h1 id="home-title" aria-label="Adrián Aguirre, Forward Deployed Engineer">
+      <span class="name"><span class="letter">Æ</span><span class="type" style="--n: 13">drian Aguirre</span></span>
+      <span class="type role" style="--n: 25">Forward Deployed Engineer</span>
+    </h1>
 
-    <div class="col2">
-      <div class="img-blur"></div>
+    <p class="pitch">{{ 'home.pitch' | translate }}</p>
 
-      <div class="hover">
-        <figure>
-          <img ngSrc="img/profile.jpg" width="400" height="370" priority class="face" alt="Adrián Aguirre" />
-        </figure>
-      </div>
+    <ul>
+      @for (line of tagline; track line) {
+        <li>{{ 'home.tagline.' + line | translate: { experience } }}</li>
+      }
+    </ul>
+
+    <div class="actions">
+      <a class="contact-button" appSectionLink="contact">
+        <span>{{ 'home.contact' | translate }}</span>
+        <span class="icon">
+          <app-icon class="closed" [icon]="faEnvelope" />
+          <app-icon class="opened" [icon]="faEnvelopeOpen" />
+        </span>
+      </a>
+      <a class="work-link" appSectionLink="projects">{{ 'home.work' | translate }} <app-icon [icon]="faArrowDown" /></a>
     </div>
   </div>
 
-  <app-wave />
+  <div class="photo">
+    <figure>
+      <img ngSrc="img/profile.jpg" width="1000" height="925" priority alt="Adrián Aguirre" />
+    </figure>
+  </div>
 </section>

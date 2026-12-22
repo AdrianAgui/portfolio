@@ -8,12 +8,13 @@ import { ThemeStore } from '../../core/theme-store';
   imports: [TranslatePipe],
   template: `
     <input
+      #toggle
       type="checkbox"
       role="switch"
       class="switch"
       [checked]="theme.isLight()"
       [attr.aria-label]="'theme.light' | translate"
-      (change)="theme.toggle()"
+      (change)="theme.toggle(toggle)"
     />
   `,
   styleUrl: './theme-toggle.scss'

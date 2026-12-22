@@ -1,0 +1,19 @@
+<section id="studies" tabindex="-1" aria-labelledby="studies-title" class="studies">
+  <app-section-heading class="reveal" icon="studies" [text]="'studies.title' | translate" />
+
+  <ul>
+    @for (degree of degrees; track degree.id) {
+      @let key = 'studies.' + degree.id;
+      <li class="reveal">
+        <article>
+          <p class="level">{{ key + '.level' | translate }}</p>
+          <h3>{{ key + '.name' | translate }}</h3>
+          <p>
+            {{ degree.school }}
+            <span>{{ key + '.period' | translate }}</span>
+          </p>
+        </article>
+      </li>
+    }
+  </ul>
+</section>

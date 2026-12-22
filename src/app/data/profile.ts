@@ -1,7 +1,9 @@
 import { faGithub, faLinkedin, IconDefinition } from '@fortawesome/free-brands-svg-icons';
 
-export const EMAIL = 'adrianagui9@gmail.com';
-export const BIRTH_DATE = new Date(1992, 5, 22);
+export const EMAIL = 'adrian.agui9@gmail.com';
+/** Public by design: Web3Forms uses it to know which inbox gets the messages. */
+export const CONTACT_FORM_KEY = '22281353-427f-4c62-a4c5-f490eb975869';
+export const GITHUB_URL = 'https://github.com/AdrianAgui';
 export const CAREER_START_DATE = new Date(2016, 7, 1);
 
 export interface SocialLink {
@@ -11,6 +13,6 @@ export interface SocialLink {
 }
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { name: 'Github', url: 'https://github.com/AdrianAgui', icon: faGithub },
-  { name: 'Linkedin', url: 'https://www.linkedin.com/in/adrian-aguirre-sanchez/', icon: faLinkedin }
+  { name: 'GitHub', url: GITHUB_URL, icon: faGithub },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/adrian-aguirre-sanchez/', icon: faLinkedin }
 ];

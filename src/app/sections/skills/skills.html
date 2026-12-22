@@ -1,24 +1,31 @@
-<section id="skills" class="skills">
-  <h2 class="section-title">{{ 'skills.title' | translate }}</h2>
+<section id="skills" tabindex="-1" aria-labelledby="skills-title" class="skills">
+  <app-section-heading class="reveal" icon="skills" [text]="'skills.title' | translate" />
 
-  <div class="skills-container">
-    @for (group of groups; track group.id) {
-      <div class="group">
-        <h3 class="subtitle">{{ 'skills.' + group.id | translate }}</h3>
-        <div class="card">
-          <div class="card-inner">
-            @for (skill of group.skills; track skill.id) {
-              @let name = 'skills.tooltip.' + skill.id | translate;
-              <div class="card-inner__image">
-                <img [src]="skill.image" loading="lazy" [alt]="name" />
-                <app-tooltip aria-hidden="true" [label]="name" />
-              </div>
-            }
-          </div>
+  <ul class="featured">
+    @for (skill of featured; track skill.id) {
+      <li class="reveal">
+        <div class="tile" [style.--brand]="skill.color" [style.--ink]="skill.ink">
+          <h3>{{ skill.name }}</h3>
+          <p>{{ 'skills.featured.' + skill.id | translate }}</p>
+          <app-brand-icon [icon]="skill.icon" />
         </div>
+      </li>
+    }
+  </ul>
+
+  <div class="groups">
+    @for (group of groups; track group.id) {
+      <div class="group reveal" [class]="group.id">
+        <h3>{{ 'skills.groups.' + group.id | translate }}</h3>
+        <ul>
+          @for (skill of group.skills; track skill.name) {
+            <li [style.--brand]="skill.color">
+              <app-brand-icon [icon]="skill.icon" [crop]="skill.crop" />
+              {{ skill.name }}
+            </li>
+          }
+        </ul>
       </div>
     }
   </div>
-
-  <app-wave />
 </section>

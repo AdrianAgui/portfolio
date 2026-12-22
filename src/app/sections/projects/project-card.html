@@ -1,28 +1,24 @@
-<div class="container">
-  <div class="block-img">
-    <div class="badges">
-      @for (tech of project().techs; track tech.name) {
-        <img [src]="tech.image" loading="lazy" [alt]="tech.name" [title]="tech.name" />
+@let key = 'projects.' + project().id;
+<article [class.featured]="project().featured">
+  <app-browser-window [project]="project()" [eager]="eager()" />
+
+  <div class="text">
+    <div class="title">
+      <h3>{{ key + '.title' | translate }}</h3>
+      @if (project().isTest) {
+        <p class="label">{{ 'projects.test' | translate }}</p>
       }
     </div>
+    <p>{{ key + '.info' | translate }}</p>
 
-    <div>
-      <a [href]="project().demo ?? project().frontend" target="_blank" rel="noopener">
-        <img class="project-image" [ngSrc]="project().image.src" [width]="project().image.width" [height]="project().image.height" [alt]="title()" />
-      </a>
-      <div class="buttons">
-        @for (link of links(); track link.label) {
-          <a [href]="link.url" target="_blank" rel="noopener">
-            <span>{{ link.label | translate }}</span>&nbsp;
-            <app-icon [icon]="link.icon" />
-          </a>
-        }
-      </div>
-    </div>
-  </div>
+    <ul>
+      @for (tech of project().techs; track tech.name) {
+        <li>
+          <app-chip [icon]="tech.icon" [color]="tech.color">{{ tech.name }}</app-chip>
+        </li>
+      }
+    </ul>
 
-  <div class="info">
-    <h3 class="info__title">{{ title() }}</h3>
-    <p class="info__text">{{ 'projects.' + project().id + '.info' | translate }}</p>
+    <app-project-links [project]="project()" />
   </div>
-</div>
+</article>

@@ -1,106 +1,183 @@
-.skills {
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h3,
+p {
+  margin: 0;
+}
+
+.featured {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: clamp(24px, 4vw, 52px) 0 clamp(24px, 4vw, 48px);
+}
+
+// A block of brand color with its logo as a big cropped stamp, like the Æ of the hero.
+.tile {
   position: relative;
-  padding-bottom: 200px;
+  height: clamp(200px, 21vw, 280px);
+  padding: 22px 24px;
+  overflow: hidden;
+  border-radius: var(--radius-l);
+  background: var(--brand);
+  color: var(--ink);
+  transition:
+    transform 0.4s,
+    box-shadow 0.4s;
 
-  .skills-container {
+  h3 {
+    font-size: clamp(26px, 2.6vw, 36px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  p {
+    max-width: 13em;
+    margin-top: 8px;
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  app-brand-icon {
+    position: absolute;
+    right: -0.14em;
+    bottom: -0.18em;
+    font-size: clamp(120px, 13vw, 176px);
+    opacity: 0.3;
+    transition:
+      transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+      opacity 0.4s;
+  }
+
+  &:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-6px);
+
+    app-brand-icon {
+      opacity: 0.95;
+      transform: translate(-10%, -10%) rotate(-10deg) scale(0.72);
+    }
+  }
+}
+
+// The rest is a quiet index on the same four columns as the cards. The longer lists take more than one.
+.groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 18px;
+}
+
+.group {
+  --columns: 1;
+
+  grid-column: span var(--columns);
+  padding-top: 18px;
+  border-top: 2px solid var(--line-color);
+
+  &.frontend {
+    --columns: 2;
+  }
+
+  &.personal {
+    --columns: 3;
+  }
+
+  h3 {
+    margin-bottom: 10px;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 0 18px;
+  }
+
+  li {
     display: flex;
-    justify-content: space-around;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    font-weight: 500;
+    line-height: 1.15;
 
-    @media (max-width: 900px) {
-      flex-direction: column;
-    }
-
-    .subtitle {
-      font-size: 36px;
-      justify-self: center;
-      text-align: center;
-      margin: 0 0 3rem;
-      font-weight: inherit;
-    }
-
-    .group + .group {
-      @media (max-width: 900px) {
-        margin-top: 5rem;
-      }
-    }
-
-    .card {
-      background-image: linear-gradient(163deg, #3700ff 0%, var(--primary-color) 100%);
-      border-radius: 20px;
-      transition: all 0.3s;
-
-      @media (max-width: 900px) {
-        width: 90%;
-        margin: 0 auto;
-      }
-
-      &:hover {
-        box-shadow: 0px 0px 30px 1px var(--primary-color);
-      }
-
-      &-inner {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr 1fr;
-        gap: 5rem;
-
-        padding: 2rem;
-        color: var(--text-color);
-        background-color: #f6f7f9;
-        border-radius: 20px;
-        transition: all 0.2s;
-
-        @media (max-width: 1400px) {
-          grid-template-columns: 1fr 1fr 1fr;
-          gap: 3rem;
-        }
-
-        @media (max-width: 1050px) {
-          grid-template-columns: 1fr 1fr;
-          gap: 3rem;
-        }
-
-        &__image {
-          position: relative;
-          width: 125%;
-          height: 125%;
-
-          display: flex;
-          justify-content: center;
-          align-items: center;
-
-          @media (max-width: 900px) {
-            width: auto;
-            height: auto;
-          }
-
-          img {
-            width: 84px;
-          }
-
-          app-tooltip {
-            display: none;
-          }
-
-          &:hover {
-            background-color: rgba(0, 0, 0, 0.1);
-            border-radius: 50%;
-            transition: all 0.3s;
-
-            app-tooltip {
-              display: block;
-            }
-          }
-        }
-
-        &:hover {
-          transform: scale(0.98);
-          border-radius: 20px;
-        }
-      }
+    &:hover app-brand-icon {
+      transform: scale(1.3) rotate(-10deg);
     }
   }
 
-  app-wave {
-    color: var(--bg-color);
+  app-brand-icon {
+    flex: none;
+    // As wide as the widest logo, so all the names line up.
+    width: 30px;
+    // Brand colors that are too dark for the background get lighter, and keep their hue.
+    color: oklch(from var(--brand, var(--text-color)) max(l, var(--brand-min-light)) c h);
+    font-size: 19px;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@media (max-width: 1000px) {
+  .featured,
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group.ai,
+  .group.personal {
+    --columns: 2;
+  }
+}
+
+@media (max-width: 760px) {
+  .featured {
+    gap: 12px;
+  }
+
+  // Every list in two columns, one under the other.
+  .groups {
+    gap: 18px 12px;
+  }
+
+  .group,
+  .group.frontend,
+  .group.ai,
+  .group.personal {
+    --columns: 2;
+
+    padding-top: 14px;
+  }
+
+  .group h3 {
+    margin-bottom: 4px;
+  }
+
+  .group li {
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .tile {
+    height: 184px;
+    padding: 16px;
+
+    h3 {
+      font-size: 23px;
+    }
+
+    app-brand-icon {
+      font-size: 92px;
+    }
   }
 }

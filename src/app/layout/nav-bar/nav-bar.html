@@ -1,8 +1,10 @@
 <nav>
   <ul>
-    @for (item of items; track item.id) {
+    @for (item of items; track item) {
       <li>
-        <a [href]="item.href">{{ 'navbar.' + item.id | translate }}</a>
+        <a [appSectionLink]="item" [attr.aria-current]="item === current() ? 'true' : null">
+          {{ 'navbar.' + item | translate }}
+        </a>
       </li>
     }
   </ul>

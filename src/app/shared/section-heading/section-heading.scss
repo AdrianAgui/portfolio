@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 72px;
+  height: 72px;
+  padding: 15px;
+  border-radius: var(--radius-l);
+  background: var(--accent-color);
+  fill: var(--on-accent-color);
+  // Same tilt as the logo.
+  transform: rotate(-8deg);
+}
+
+:host(:hover) svg {
+  animation: wiggle 0.7s ease-in-out;
+}
+
+h2 {
+  margin: 20px 0 0;
+  font-size: clamp(44px, 5.6vw, 78px);
+  font-weight: 400;
+  line-height: 1.1;
+  font-family: 'Courgette', cursive;
+}
+
+p {
+  max-width: 26em;
+  margin: 14px 0 0;
+  color: var(--intro-color, var(--muted-color));
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+}
+
+// The line starts with the second half of the section, and ends level with the heading.
+@media (min-width: 800px) {
+  :host:has(p) {
+    display: grid;
+    grid-template-columns: var(--columns);
+    column-gap: var(--column-gap);
+
+    svg {
+      grid-column: 1 / -1;
+    }
+
+    p {
+      align-self: end;
+      margin: 0 0 12px;
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  svg {
+    width: 60px;
+    height: 60px;
+    padding: 12px;
+  }
+
+  h2 {
+    margin-top: 14px;
+  }
+
+  p {
+    margin-top: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host(:hover) svg {
+    animation: none;
+  }
+}
+
+@keyframes wiggle {
+  25% {
+    transform: rotate(8deg) scale(1.08);
+  }
+  50% {
+    transform: rotate(-14deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(4deg) scale(1.04);
+  }
+}

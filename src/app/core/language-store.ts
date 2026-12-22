@@ -1,17 +1,22 @@
-import { DOCUMENT, effect, inject, Injectable } from '@angular/core';
+import { ApplicationRef, DOCUMENT, effect, inject, Injectable } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { catchError, Observable, of } from 'rxjs';
 
+import { keepReadingPosition } from './reading-position';
 import { readPreference, savePreference } from './storage';
 
 export const LANGUAGES = ['en', 'es'] as const;
 export type Language = (typeof LANGUAGES)[number];
 export const DEFAULT_LANGUAGE: Language = 'en';
 
+/** Each language in its own words, so everyone can find theirs. */
+export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', es: 'Español' };
+
 const STORAGE_KEY = 'lang';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageStore {
+  private readonly app = inject(ApplicationRef);
   private readonly translate = inject(TranslateService);
   private readonly document = inject(DOCUMENT);
 
@@ -32,7 +37,8 @@ export class LanguageStore {
 
   select(language: Language): void {
     savePreference(STORAGE_KEY, language);
-    this.translate.use(language);
+    // The texts of the other language are longer or shorter: painted right away, to correct the scroll in the same step.
+    this.translate.use(language).subscribe(() => keepReadingPosition(this.document, () => this.app.tick()));
   }
 }
 

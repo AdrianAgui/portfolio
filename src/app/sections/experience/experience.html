@@ -1,0 +1,55 @@
+<section id="experience" tabindex="-1" aria-labelledby="experience-title" class="experience">
+  <div class="side">
+    <app-section-heading class="reveal" icon="experience" [text]="'experience.title' | translate" />
+
+    <nav class="index reveal" aria-labelledby="experience-title">
+      <ul>
+        @for (job of jobs; track job.id) {
+          <li>
+            <a [appSectionLink]="job.id" [attr.aria-current]="job.id === inView() ? 'true' : null">
+              {{ job.company }}
+              <span>{{ 'experience.' + job.id + '.period' | translate }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <ol>
+    @for (job of jobs; track job.id) {
+      @let key = 'experience.' + job.id;
+      <li #stop [id]="job.id" tabindex="-1" [class.current]="job.current">
+        <!-- The entrance moves this block: on the item, the links to it would land a bit off. -->
+        <div class="reveal">
+          <article>
+            <h3>{{ job.company }}</h3>
+            <p class="role">
+              {{ key + '.role' | translate }}
+              <span>{{ key + '.period' | translate }}</span>
+            </p>
+            <p>{{ key + '.summary' | translate }}</p>
+
+            @if (job.highlights.length) {
+              <ul class="highlights">
+                @for (highlight of job.highlights; track highlight) {
+                  <li>{{ key + '.highlights.' + highlight | translate }}</li>
+                }
+              </ul>
+            }
+
+            @if (job.techs.length) {
+              <ul class="techs">
+                @for (tech of job.techs; track tech) {
+                  <li>
+                    <app-chip>{{ tech }}</app-chip>
+                  </li>
+                }
+              </ul>
+            }
+          </article>
+        </div>
+      </li>
+    }
+  </ol>
+</section>

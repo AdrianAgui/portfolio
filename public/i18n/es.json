@@ -2,90 +2,161 @@
   "navbar": {
     "home": "Inicio",
     "about": "Sobre mí",
+    "experience": "Experiencia",
+    "studies": "Estudios",
     "projects": "Proyectos",
     "skills": "Aptitudes",
     "contact": "Contáctame",
     "menu": "Menú",
-    "top": "Volver arriba"
-  },
-  "languages": {
-    "en": "Inglés",
-    "es": "Español"
+    "top": "Volver arriba",
+    "language": "Idioma",
+    "skip": "Saltar al contenido"
   },
   "home": {
-    "contact": "Contáctame"
+    "pitch": "Voy donde está el problema, lo entiendo a fondo y llevo la solución hasta producción.",
+    "contact": "Contáctame",
+    "work": "Ver mi trabajo",
+    "tagline": {
+      "place": "Vivo en Madrid",
+      "experience": "+ {{experience}} años de experiencia",
+      "path": "De especialista en frontend a ingeniero nativo en IA"
+    }
   },
   "about": {
     "title": "Sobre mí",
-    "whoami": {
-      "title": "¿Quién soy?",
-      "text": "¡Hola! Me llamo Adrián, pero puedes llamarme Adri. Tengo {{age}} años y vivo en Madrid.<br><br>Soy ingeniero con {{experience}} años de experiencia. Vengo del frontend (Angular, React y TypeScript) y ahora trabajo de principio a fin, con servicios en Go y observabilidad en producción. Trabajo codo con codo con equipos de operaciones, flota, legal y producto, y uso agentes de IA para programar a diario.<br><br>Me apasionan la tecnología y los videojuegos, y me gusta investigar a fondo los temas que me interesan."
+    "origin": "Hice carrera como frontend y me he convertido en un ingeniero full stack, con la IA integrada en mi forma de trabajar.",
+    "today": "Hoy trabajo en todo el stack: servicios en Go, migraciones de sistemas legacy, y la parte de Kubernetes y observabilidad que mantiene todo sano en producción.",
+    "curiosity": "Soy curioso por naturaleza. Me gusta entender cómo funcionan las cosas hasta el fondo, ya sea un bug, un sistema que acabo de heredar o una herramienta nueva.",
+    "ai": "Esa curiosidad es también la razón por la que sigo de cerca la IA y la programación con agentes, y por la que las uso a diario para construir mejor y más rápido.",
+    "ownership": "Me gusta llevar las cosas hasta el final, desde la primera línea de código hasta verla funcionando en producción. Si algo no está claro, pregunto pronto: prefiero resolver el problema real que cerrar muchos tickets."
+  },
+  "experience": {
+    "title": "Experiencia",
+    "cabify": {
+      "role": "Ingeniero de software",
+      "period": "Julio de 2024 a hoy",
+      "summary": "Trabajo en todo el stack del software que mueve la flota propia de Cabify, desde la interfaz hasta producción.",
+      "highlights": {
+        "charging": "Lideré la parte técnica de un programa de carga de vehículos eléctricos: detección de cargas por telemática, recordatorios a conductores y llamadas automáticas.",
+        "migration": "Migré endpoints en uso y el sistema de turnos de .NET legacy a Go, y después retiré los servicios antiguos.",
+        "observability": "Añadí observabilidad en producción a la app de operaciones de flota, y la usé para corregir sus errores más frecuentes.",
+        "agents": "Construí un \"segundo cerebro\" que guía a mis agentes de IA, con las reglas, habilidades y contexto de cada iniciativa."
+      }
     },
-    "work": {
-      "title": "Experiencia laboral",
-      "text": "<b>Cabify</b>, ingeniero de software desde julio de 2024. Lideré la parte técnica de un programa de carga de vehículos eléctricos, con detección de cargas a partir de la telemática y recordatorios automáticos a los conductores. También migro servicios legacy de .NET a Go y desarrollo funcionalidades para las apps de flota en React y Angular.<br><br><b>Vecttor</b> (grupo Cabify), ingeniero de software de marzo de 2023 a julio de 2024. Fui el único desarrollador frontend y responsable de la web de operaciones de flota (Angular), y lideré su arquitectura y su rediseño de marca. También lideré el primer sistema de taquillas inteligentes para las llaves de los coches.<br><br><b>Aktios Digital Services</b>, ingeniero frontend senior de agosto de 2016 a marzo de 2023. Desarrollé webs, aplicaciones móviles y plataformas de e-commerce (Angular, Ionic) para clientes como Audi, Volkswagen, Skoda, Suzuki, easyJet holidays, Consum, Sorli y Euromadi."
+    "vecttor": {
+      "role": "Ingeniero de software, grupo Cabify",
+      "period": "Marzo de 2023 a julio de 2024",
+      "summary": "Único desarrollador frontend y responsable de la web que usa operaciones de flota cada día.",
+      "highlights": {
+        "app": "Lideré su arquitectura y su rediseño de marca, y desarrollé formularios dinámicos, acciones configurables y los módulos de conductores y vehículos.",
+        "lockers": "Lideré el primer sistema de taquillas inteligentes para las llaves de los coches, desde el servicio en .NET hasta la web.",
+        "backend": "Hice cambios en muchos de los servicios .NET, incluidos el API gateway y la sincronización con el ERP."
+      }
     },
-    "studies": {
-      "title": "Estudios",
-      "text": "<b>Grado en Ingeniería Informática</b> en la <b>Universitat Autònoma de Barcelona</b>, de 2012 a 2016.<br><br><b>Técnico superior en Administración de Sistemas Informáticos en Red (ASIX)</b> en IES Sabadell, de 2010 a 2012."
+    "aktios": {
+      "role": "Ingeniero frontend senior",
+      "period": "Agosto de 2016 a marzo de 2023",
+      "summary": "Más de seis años en una consultora tecnológica, creando productos para negocios muy distintos.",
+      "highlights": {
+        "products": "Desarrollé webs, aplicaciones móviles multiplataforma y plataformas de e-commerce con Angular e Ionic.",
+        "clients": "Trabajé para clientes como Audi, Volkswagen, Skoda, Suzuki, easyJet holidays, Consum, Sorli y Euromadi.",
+        "quality": "Cubrí el código con tests unitarios y end-to-end, y automaticé las compilaciones con Jenkins."
+      }
+    },
+    "sener": {
+      "role": "Becario de desarrollo de software",
+      "period": "2015 a 2016",
+      "summary": "Mi primer trabajo en software: una web interna en una empresa de ingeniería, para gestionar y calcular catenarias de tren."
+    }
+  },
+  "studies": {
+    "title": "Estudios",
+    "computerEngineering": {
+      "level": "Grado universitario",
+      "name": "Ingeniería Informática",
+      "period": "2012 a 2016"
+    },
+    "asix": {
+      "level": "Técnico superior",
+      "name": "Administración de Sistemas Informáticos en Red",
+      "period": "2010 a 2012"
     }
   },
   "projects": {
     "title": "Proyectos",
+    "intro": "Proyectos personales y una prueba técnica. Cada ventana abre su código en GitHub.",
+    "code": "Código en GitHub",
+    "test": "Prueba técnica",
+    "all": "Todo mi código en GitHub",
     "buttons": {
-      "visit": "Visitar",
-      "frontend": "Frontend",
-      "backend": "Backend"
-    },
-    "dummycoin": {
-      "title": "Dummycoin",
-      "info": "Proyecto basado en tecnología blockchain que simula la arquitectura de Bitcoin. Es una red totalmente funcional con características como minar bloques, crear transacciones y generar billeteras, con una parte frontend y otra backend."
-    },
-    "wallapop": {
-      "title": "Wallapop",
-      "info": "Proyecto frontend responsive basado en la estética de Wallapop. Incluye listado de productos, favoritos, buscador, ordenación y scroll infinito."
+      "visit": "Visitar la web",
+      "source": "Código fuente",
+      "frontend": "Código frontend",
+      "backend": "Código backend"
     },
     "pokegen": {
       "title": "Pokegen",
-      "info": "Proyecto frontend responsive basado en la temática de Pokémon, donde puedes capturar, entrenar y crear tu propio equipo. Tiene login con GitHub o Google, una Pokédex interactiva y un grid de todos los Pokémon con una página de información para cada uno."
+      "image": "Página de Charizard en Pokegen, con su ilustración, tipos, descripción y sprites",
+      "info": "PokeAPI reparte cada Pokémon entre varios endpoints. Pokegen los reúne en una sola página, generada de antemano para los 898, guarda las claves del buscador detrás de su propia API y conserva en Firestore el equipo que capturas."
+    },
+    "dummycoin": {
+      "title": "Dummycoin",
+      "image": "Dummycoin, con el saldo de una billetera y el primer bloque minado de la cadena, con su hash, fecha y dificultad",
+      "info": "La arquitectura de Bitcoin en miniatura. Las billeteras firman sus transacciones, los bloques se minan con prueba de trabajo y los nodos comparten la cadena por WebSockets. Una app en Angular muestra la cadena y mina el siguiente bloque."
     },
     "gamerburst": {
       "title": "Gamer burst",
-      "info": "Proyecto frontend responsive que simula un e-commerce de videojuegos. Puedes ver el listado de videojuegos, consultar el detalle de cada uno y añadir productos al carrito."
+      "image": "Catálogo de Gamer burst, con la valoración, la cantidad y el precio de cada videojuego, y tres unidades en el carrito",
+      "info": "Una tienda de videojuegos sin servidor propio. Los juegos vienen de la API de RAWG, cada precio se calcula a partir del nombre para que no cambie nunca, y el carrito sobrevive a una recarga."
     },
-    "inProgress": "En desarrollo..."
+    "wallapop": {
+      "title": "Wallapop",
+      "image": "Proyecto Wallapop, con la foto, el nombre, el vendedor y el precio de cada producto, bajo el buscador y el botón de favoritos",
+      "info": "Me esforcé mucho en esta prueba técnica de un proceso de selección, y estoy orgulloso de ella: un mercado de segunda mano con la estética de Wallapop. El buscador ignora tildes y mayúsculas, los productos aparecen al hacer scroll y los favoritos solo se descargan al abrirlos."
+    }
   },
   "skills": {
     "title": "Aptitudes",
-    "main": "Stack principal",
-    "other": "También he trabajado con",
-    "tooltip": {
-      "javascript": "Javascript",
-      "angular": "Angular",
-      "typescript": "Typescript",
-      "html": "HTML5",
-      "css": "CSS3",
-      "sass": "SASS",
-      "git": "Git",
-      "scrum": "SCRUM",
-      "atlassian": "Jira, Bitbucket y Confluence",
-      "react": "ReactJS",
-      "nextjs": "NextJS",
-      "eth": "Solidity",
-      "blockchain": "Blockchain",
-      "node": "NodeJS",
-      "tailwind": "TailwindCSS",
-      "vite": "Vite",
-      "reactnative": "React Native",
-      "go": "Go"
+    "featured": {
+      "angular": "De la versión 2 a la 22, mi framework de cada día",
+      "typescript": "Mi lenguaje principal en frontend",
+      "react": "Apps de flota en el trabajo y proyectos propios",
+      "go": "Servicios funcionando en producción"
+    },
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend y datos",
+      "infra": "Infraestructura",
+      "ai": "Herramientas de IA",
+      "personal": "En mis proyectos"
     }
   },
   "contact": {
     "title": "¡Contáctame!",
+    "invite": "Cuéntame qué estás construyendo, qué se te resiste, o simplemente saluda.",
     "name": "Nombre",
     "mail": "Correo electrónico",
     "msg": "Mensaje",
-    "send": "Enviar"
+    "errors": {
+      "name": {
+        "required": "Dime tu nombre, por favor."
+      },
+      "email": {
+        "required": "Necesito tu correo para responderte.",
+        "invalid": "Debe ser como nombre@ejemplo.com."
+      },
+      "message": {
+        "required": "Escribe un mensaje, por favor."
+      }
+    },
+    "send": "Enviar",
+    "sending": "Enviando...",
+    "sent": {
+      "title": "¡Mensaje enviado!",
+      "text": "Gracias por escribirme. Te responderé por correo en cuanto pueda.",
+      "another": "Escribir otro"
+    },
+    "error": "No se ha podido enviar el mensaje. Lo que has escrito sigue aquí: prueba otra vez o escríbeme a"
   },
   "footer": {
     "text": "Creado por Adrián Aguirre"

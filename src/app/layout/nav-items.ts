@@ -1,13 +1,4 @@
-export interface NavItem {
-  /** Key under `navbar` in the translation files. */
-  id: string;
-  href: string;
-}
+/** Each item is the id of its section, and its key under `navbar` in the translation files. */
+export const HOME = 'home';
 
-export const NAV_ITEMS: readonly NavItem[] = [
-  { id: 'home', href: '#' },
-  { id: 'about', href: '#about' },
-  { id: 'projects', href: '#projects' },
-  { id: 'skills', href: '#skills' },
-  { id: 'contact', href: '#contact' }
-];
+export const NAV_ITEMS: readonly string[] = ['about', 'experience', 'studies', 'projects', 'skills', 'contact'];

@@ -1,172 +1,364 @@
-.home {
+.hero {
   position: relative;
-  height: 85vh;
-  background-color: var(--bg-color);
-  color: var(--text-color);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: min(760px, calc(100vh - var(--header-height)));
+  padding-top: 24px;
+  padding-bottom: calc(var(--slant) + 40px);
+  overflow: hidden;
+  background: var(--ink-fill);
+  color: #fff;
+  clip-path: polygon(-2px 0, calc(100% + 2px) 0, calc(100% + 2px) calc(100% - var(--slant)), -2px 100%);
+}
 
-  @media (max-width: 1050px) {
-    height: 90vh;
-    min-height: 90vh;
+// Night sky: two layers of stars that twinkle at different times.
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: var(--stars);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 22%, #fff, transparent), radial-gradient(1.2px 1.2px at 28% 64%, #fff, transparent),
+      radial-gradient(2px 2px at 44% 14%, #fff, transparent), radial-gradient(1.4px 1.4px at 61% 48%, #fff, transparent),
+      radial-gradient(1.8px 1.8px at 78% 20%, #fff, transparent), radial-gradient(1.2px 1.2px at 91% 70%, #fff, transparent);
+    background-size: 460px 340px;
+    mask-image: linear-gradient(#000 40%, transparent 95%);
+    animation: twinkle 5s ease-in-out infinite alternate;
   }
 
-  .content {
-    height: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    justify-items: center;
-    align-items: center;
+  &::after {
+    background-position: 190px 130px;
+    background-size: 610px 420px;
+    animation-delay: -2.5s;
+  }
+}
 
-    @media (max-width: 1050px) {
-      display: flex;
-      flex-direction: column;
-    }
+// The same handwritten letter that opens the name, as a giant stamp.
+.monogram {
+  position: absolute;
+  right: 3vw;
+  bottom: -3vw;
+  color: var(--monogram-color);
+  font:
+    400 min(66vw, 980px) / 0.8 'Courgette',
+    cursive;
+  user-select: none;
+}
 
-    .col1,
-    .col2 {
-      margin-bottom: 10rem;
-      @media (max-width: 1050px) {
-        margin-bottom: 4rem;
-      }
-    }
+.intro,
+.photo {
+  position: relative;
+}
 
-    .col1 {
-      text-align: end;
-      @media (max-width: 1050px) {
-        text-align: center;
-      }
+h1 {
+  margin: 0;
+  font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: clamp(33px, 4.9vw, 66px);
+  font-weight: 700;
+  line-height: 1.1;
+}
 
-      .contact-container {
-        display: flex;
-        justify-content: flex-end;
-        @media (max-width: 1050px) {
-          justify-content: center;
-        }
-      }
+.name,
+.role {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
 
-      .contact-button {
-        box-sizing: border-box;
-        text-decoration: none;
-        background: var(--primary-color);
-        color: white;
-        font-family: 'Poppins', Verdana, Geneva, Tahoma, sans-serif;
-        padding: 0.35em;
-        padding-left: 1.2em;
-        font-size: 17px;
-        font-weight: 500;
-        border-radius: 0.9em;
-        border: none;
-        letter-spacing: 0.05em;
-        display: flex;
-        align-items: center;
-        box-shadow: inset 0 0 1.6em -0.6em #714da6;
-        overflow: hidden;
-        position: relative;
-        height: 2.8em;
-        padding-right: 3.3em;
-      }
+.role {
+  margin-top: 0.3em;
+  font-size: 0.6em;
+}
 
-      .contact-button .icon {
-        background: white;
-        margin-left: 1em;
-        position: absolute;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 2.2em;
-        width: 2.2em;
-        border-radius: 0.7em;
-        box-shadow: 0.1em 0.1em 0.6em 0.2em #7b52b9;
-        right: 0.3em;
-        transition: all 0.3s;
+.letter {
+  font-family: 'Courgette', 'Courier New', Courier, monospace;
+  font-size: 1.75em;
+  font-weight: 400;
+  line-height: 0.8;
+  color: var(--accent-color);
+}
 
-        &-envelope {
-          color: var(--primary-color);
-        }
-      }
+// Typewriter effect: --n is the number of characters. The name and the role are complete in just over a second,
+// and their space is always taken, because the letters are there from the start in a transparent color.
+.type {
+  color: transparent;
+  background:
+    linear-gradient(-90deg, var(--accent-color) 5px, transparent 0) 0 -120%,
+    linear-gradient(#fff 0 0) 0 0;
+  background-size: calc(var(--n) * 1ch) 200%;
+  -webkit-background-clip: padding-box, text;
+  background-clip: padding-box, text;
+  background-repeat: no-repeat;
+  animation:
+    cursor 0.8s steps(1),
+    typing 0.4s steps(var(--n)) backwards;
+}
 
-      .contact-button:hover .icon {
-        width: calc(100% - 0.6em);
-      }
+.role.type {
+  padding-right: 10px;
+  animation:
+    cursor 0.8s 0.4s steps(1) infinite,
+    typing 0.7s 0.4s steps(var(--n)) backwards;
+}
 
-      .contact-button:active .icon {
-        transform: scale(0.95);
-      }
-    }
+// What the role means, in one sentence.
+.pitch {
+  max-width: 27em;
+  margin: 24px 0 0;
+  font-size: clamp(19px, 1.9vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+}
 
-    .col2 {
-      position: relative;
-      animation: pulse 1s ease-in-out;
+ul {
+  margin: 22px 0 34px;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(18px, 1.75vw, 22px);
+  font-weight: 500;
+  line-height: 1.65;
+  text-wrap: balance;
+}
 
-      @media (prefers-reduced-motion: reduce) {
-        animation: none;
-      }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
 
-      figure {
-        position: absolute;
-        bottom: 10px;
-        right: -15px;
-        width: 400px;
-        height: 370px;
-        border-radius: 50%;
-        overflow: hidden;
+.contact-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  height: 3em;
+  padding: 0 0.3em 0 1.3em;
+  overflow: hidden;
+  border-radius: var(--radius-m);
+  background: var(--accent-color);
+  color: var(--on-accent-color);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
 
-        @media (max-width: 1050px) {
-          width: 250px;
-          height: 230px;
-          bottom: 0;
-          right: -30;
-        }
-
-        .face {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          border-radius: 50%;
-        }
-      }
-
-      .img-blur {
-        width: 450px;
-        height: 420px;
-        border-radius: 50%;
-        background: lightgray;
-        filter: blur(20px);
-
-        @media (max-width: 1050px) {
-          width: 275px;
-          height: 245px;
-          filter: blur(50px);
-        }
-      }
-    }
+  // The white square behind the envelope: on hover it unfolds like a sheet of paper under the label.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0.3em 0.3em 0.3em calc(100% - 2.7em);
+    border-radius: var(--radius-s);
+    background: #fff;
+    transition: left 0.35s ease-out;
   }
 
-  /* Shine */
-  .hover figure {
+  > span {
     position: relative;
   }
 
-  .hover figure::before {
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2.4em;
+    height: 2.4em;
+  }
+
+  app-icon {
+    grid-area: 1 / 1;
+    transition:
+      opacity 0.2s,
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .opened {
+    opacity: 0;
+    transform: translateY(0.3em) scale(0.8);
+  }
+
+  &:hover,
+  &:focus-visible {
+    &::before {
+      left: 0.3em;
+    }
+
+    .closed {
+      opacity: 0;
+      transform: translateY(-0.2em);
+    }
+
+    .opened {
+      opacity: 1;
+      transform: scale(1.2) rotate(-8deg);
+    }
+  }
+
+  &:active .icon {
+    transform: scale(0.95);
+  }
+}
+
+// The quiet option: same look as the other text links of the page.
+.work-link {
+  padding: 10px 0;
+  border-radius: var(--radius-s);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration-color: var(--accent-color);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+
+  app-icon {
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+
+  &:hover app-icon {
+    transform: translateY(4px);
+  }
+}
+
+.photo {
+  justify-self: center;
+  width: min(100%, 440px);
+  animation: pulse 1s ease-in-out;
+
+  // Soft halo behind the picture.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    background: var(--halo-color);
+    filter: blur(22px);
+  }
+}
+
+figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 50%;
+
+  // Light that crosses the picture on hover.
+  &::before {
+    content: '';
     position: absolute;
     top: 0;
     left: -75%;
-    z-index: 2;
-    display: block;
-    content: '';
+    z-index: 1;
     width: 50%;
     height: 100%;
-    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%);
+    background: linear-gradient(to right, rgb(255 255 255 / 0), rgb(255 255 255 / 0.4));
     transform: skewX(-25deg);
   }
 
-  .hover figure:hover::before {
+  &:hover::before {
     animation: shine 0.75s;
   }
 
-  @keyframes shine {
-    100% {
-      left: 125%;
+  // The file is a bit wider than tall: cut at the sides, so the circle is a circle.
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 48px;
+    padding-bottom: calc(var(--slant) + var(--slant-space));
+  }
+}
+
+// One column on the margin of the page. The photo opens it, small, so the first screen holds everything.
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 32px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 8.8vw, 58px);
+  }
+
+  .photo {
+    order: -1;
+    justify-self: start;
+    width: 148px;
+
+    &::before {
+      inset: -10px;
+      filter: blur(14px);
     }
+  }
+
+  // Side by side on a phone.
+  .actions {
+    gap: 12px 18px;
+  }
+
+  .contact-button,
+  .work-link {
+    font-size: 17px;
+  }
+
+  .monogram {
+    right: -20vw;
+    bottom: 0;
+    font-size: 130vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type,
+  .role.type,
+  .photo,
+  .stars::before,
+  .stars::after,
+  figure:hover::before {
+    animation: none;
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes typing {
+  from {
+    background-size: 0 200%;
+  }
+}
+
+@keyframes cursor {
+  0% {
+    background-position:
+      10px 0,
+      0 0;
+  }
+  50% {
+    background-position:
+      0 -120%,
+      0 0;
   }
 }
 
@@ -176,51 +368,8 @@
   }
 }
 
-.title {
-  width: 575px;
-  margin: 1em 0;
-  font-weight: inherit;
-  font-size: 58px;
-  font-family: monospace;
-
-  @media (max-width: 900px) {
-    width: 100%;
-    font-size: 32px;
-  }
-
-  .letter {
-    font-family: 'Courgette', 'Courier New', Courier, monospace;
-    font-size: 100px;
-    color: var(--primary-color);
-    @media (max-width: 900px) {
-      font-size: 48px;
-    }
-  }
-}
-
-.type {
-  font-family: monospace;
-  color: #0000;
-  background:
-    linear-gradient(-90deg, var(--primary-color) 5px, #0000 0) 10px 0,
-    linear-gradient(var(--text-color) 0 0) 0 0;
-  background-size: calc(var(--n) * 1ch) 200%;
-  -webkit-background-clip: padding-box, text;
-  background-clip: padding-box, text;
-  background-repeat: no-repeat;
-  animation:
-    b 0.7s infinite steps(1),
-    t calc(var(--n) * 0.1s) steps(var(--n)) forwards;
-}
-@keyframes t {
-  from {
-    background-size: 0 200%;
-  }
-}
-@keyframes b {
-  50% {
-    background-position:
-      0 -100%,
-      0 0;
+@keyframes shine {
+  100% {
+    left: 125%;
   }
 }
