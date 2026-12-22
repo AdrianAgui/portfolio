@@ -12,7 +12,7 @@ export class MainComponent {
 
   faArrowUp = faArrowUp;
 
-  @HostListener('window:scroll', [''])
+  @HostListener('window:scroll')
   onScroll() {
     this.showScroller = window.pageYOffset !== 0;
   }
