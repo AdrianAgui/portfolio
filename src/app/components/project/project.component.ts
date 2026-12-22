@@ -6,7 +6,8 @@ import { Project } from 'src/app/sections/projects/project.interface';
   selector: 'app-project',
   templateUrl: './project.component.html',
   styleUrls: ['./project.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class ProjectComponent {
   @Input() project: Project = {} as Project;

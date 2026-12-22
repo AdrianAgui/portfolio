@@ -4,7 +4,8 @@ import { faArrowUp } from '@fortawesome/free-solid-svg-icons';
 @Component({
   selector: 'app-main',
   templateUrl: './main.component.html',
-  styleUrls: ['./main.component.scss']
+  styleUrls: ['./main.component.scss'],
+  standalone: false
 })
 export class MainComponent {
   showScroller = false;

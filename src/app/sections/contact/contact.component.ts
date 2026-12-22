@@ -5,7 +5,8 @@ import { faPaperPlane } from '@fortawesome/free-solid-svg-icons';
 @Component({
   selector: 'app-contact',
   templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.scss']
+  styleUrls: ['./contact.component.scss'],
+  standalone: false
 })
 export class ContactComponent {
   faPaperPlane = faPaperPlane;

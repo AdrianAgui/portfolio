@@ -5,7 +5,8 @@ import { ThemeService } from 'src/app/theme/theme.service';
 @Component({
   selector: 'app-day-night-toggle',
   templateUrl: './day-night-toggle.component.html',
-  styleUrls: ['./day-night-toggle.component.scss']
+  styleUrls: ['./day-night-toggle.component.scss'],
+  standalone: false
 })
 export class DayNightToggleComponent {
   constructor(private readonly themeService: ThemeService) {}

@@ -7,7 +7,8 @@ import { LanguageService } from 'src/app/services/language.service';
   selector: 'app-lang-dropdown',
   templateUrl: './lang-dropdown.component.html',
   styleUrls: ['./lang-dropdown.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class LangDropdownComponent implements OnInit {
   faAngleDown = faAngleDown;

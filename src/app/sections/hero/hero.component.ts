@@ -6,7 +6,8 @@ import { ThemeService } from '../../theme/theme.service';
 @Component({
   selector: 'app-hero',
   templateUrl: './hero.component.html',
-  styleUrls: ['./hero.component.scss']
+  styleUrls: ['./hero.component.scss'],
+  standalone: false
 })
 export class HeroComponent implements OnInit {
   Themes = Themes;

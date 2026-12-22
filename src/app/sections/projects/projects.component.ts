@@ -6,7 +6,8 @@ import { projects } from './projects';
   selector: 'app-projects',
   templateUrl: './projects.component.html',
   styleUrls: ['./projects.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
+  standalone: false
 })
 export class ProjectsComponent {
   projects: Project[] = [];

@@ -6,7 +6,8 @@ const CAREER_START_DATE = { year: 2016, month: 8, day: 1 };
 @Component({
   selector: 'app-about',
   templateUrl: './about.component.html',
-  styleUrls: ['./about.component.scss']
+  styleUrls: ['./about.component.scss'],
+  standalone: false
 })
 export class AboutComponent {
   age = this.yearsSince(BIRTH_DATE);
