@@ -1,0 +1,28 @@
+<div class="container">
+  <div class="block-img">
+    <div class="badges">
+      @for (tech of project().techs; track tech.name) {
+        <img [src]="tech.image" loading="lazy" [alt]="tech.name" [title]="tech.name" />
+      }
+    </div>
+
+    <div>
+      <a [href]="project().demo ?? project().frontend" target="_blank" rel="noopener">
+        <img class="project-image" [ngSrc]="project().image.src" [width]="project().image.width" [height]="project().image.height" [alt]="title()" />
+      </a>
+      <div class="buttons">
+        @for (link of links(); track link.label) {
+          <a [href]="link.url" target="_blank" rel="noopener">
+            <span>{{ link.label | translate }}</span>&nbsp;
+            <app-icon [icon]="link.icon" />
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="info">
+    <h3 class="info__title">{{ title() }}</h3>
+    <p class="info__text">{{ 'projects.' + project().id + '.info' | translate }}</p>
+  </div>
+</div>

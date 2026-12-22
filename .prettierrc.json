@@ -3,5 +3,19 @@
   "trailingComma": "none",
   "endOfLine": "auto",
   "tabWidth": 2,
-  "printWidth": 150
+  "printWidth": 150,
+  "overrides": [
+    {
+      "files": "*.html",
+      "options": {
+        "parser": "angular"
+      }
+    },
+    {
+      "files": "src/index.html",
+      "options": {
+        "parser": "html"
+      }
+    }
+  ]
 }

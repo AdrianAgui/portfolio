@@ -1,0 +1,24 @@
+<section id="skills" class="skills">
+  <h2 class="section-title">{{ 'skills.title' | translate }}</h2>
+
+  <div class="skills-container">
+    @for (group of groups; track group.id) {
+      <div class="group">
+        <h3 class="subtitle">{{ 'skills.' + group.id | translate }}</h3>
+        <div class="card">
+          <div class="card-inner">
+            @for (skill of group.skills; track skill.id) {
+              @let name = 'skills.tooltip.' + skill.id | translate;
+              <div class="card-inner__image">
+                <img [src]="skill.image" loading="lazy" [alt]="name" />
+                <app-tooltip aria-hidden="true" [label]="name" />
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <app-wave />
+</section>

@@ -1,0 +1,31 @@
+<section class="home">
+  <div class="content">
+    <div class="col1">
+      <h1 class="title" aria-label="Adrián Aguirre, Software Engineer">
+        <span class="letter">Æ</span>
+        <span class="type" style="--n: 31">drian Aguirre Software Engineer</span>
+      </h1>
+
+      <div class="contact-container">
+        <a class="contact-button" [href]="'mailto:' + email" target="_blank">
+          <span>{{ 'home.contact' | translate }}</span>
+          <div class="icon">
+            <app-icon class="icon-envelope" [icon]="faEnvelope" />
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="col2">
+      <div class="img-blur"></div>
+
+      <div class="hover">
+        <figure>
+          <img ngSrc="img/profile.jpg" width="400" height="370" priority class="face" alt="Adrián Aguirre" />
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <app-wave />
+</section>

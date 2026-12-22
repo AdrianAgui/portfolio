@@ -1,0 +1,26 @@
+<button
+  type="button"
+  class="burger"
+  [class.open]="isOpen()"
+  [attr.aria-expanded]="isOpen()"
+  aria-controls="mobile-menu"
+  [attr.aria-label]="'navbar.menu' | translate"
+  (click)="toggle()"
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
+<div id="mobile-menu" class="sidenav" [class.open]="isOpen()" [inert]="!isOpen()">
+  <nav class="menu-items">
+    @for (item of items; track item.id) {
+      <a [href]="item.href" (click)="close()">{{ 'navbar.' + item.id | translate }}</a>
+    }
+  </nav>
+
+  <div class="options">
+    <app-lang-picker />
+    <app-theme-toggle />
+  </div>
+</div>

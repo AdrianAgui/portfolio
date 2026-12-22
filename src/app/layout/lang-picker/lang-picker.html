@@ -1,0 +1,22 @@
+<div class="nav-wrapper">
+  <div class="sl-nav">
+    <ul>
+      <li>
+        <button type="button" class="current" aria-haspopup="true">
+          {{ 'languages.' + language.current() | translate }}&nbsp;<app-icon [icon]="faAngleDown" />
+        </button>
+        <div class="triangle"></div>
+        <ul>
+          @for (option of languages; track option) {
+            <li>
+              <button type="button" [class.active]="option === language.current()" (click)="language.select(option)">
+                <i class="sl-flag" [class]="'flag-' + option"></i>
+                <span>{{ 'languages.' + option | translate }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>

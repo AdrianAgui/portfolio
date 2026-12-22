@@ -1,5 +1,30 @@
+:root {
+  --bg-color: #f6f7f9;
+  --text-color: #36383b;
+  --primary-color: #d94f5c;
+
+  &[data-theme='dark'] {
+    --bg-color: #36383b;
+    --text-color: #fff;
+    --primary-color: #1e90ff;
+  }
+}
+
 html {
-  scroll-behavior: smooth !important;
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+// Leaves room for the sticky header when jumping to a section.
+section {
+  scroll-margin-top: 20vh;
+
+  @media (max-width: 900px) {
+    scroll-margin-top: 10vh;
+  }
 }
 
 html body {
@@ -11,23 +36,6 @@ html body {
 
 b {
   font-weight: 700;
-}
-
-.wave {
-  position: absolute;
-  bottom: -5px;
-  left: 0;
-  z-index: 0;
-  transform: scale(-1, 1);
-}
-
-.navigator {
-  position: absolute;
-  top: -20vh;
-
-  @media (max-width: 900px) {
-    top: -10vh;
-  }
 }
 
 .section-title {

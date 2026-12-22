@@ -1,0 +1,12 @@
+<nav class="social">
+  <ul>
+    @for (link of links; track link.name) {
+      <li>
+        <a [href]="link.url" target="_blank" rel="noopener">
+          <span>{{ link.name }}</span>
+          <app-icon [icon]="link.icon" />
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

@@ -1,0 +1,9 @@
+<nav>
+  <ul>
+    @for (item of items; track item.id) {
+      <li>
+        <a [href]="item.href">{{ 'navbar.' + item.id | translate }}</a>
+      </li>
+    }
+  </ul>
+</nav>

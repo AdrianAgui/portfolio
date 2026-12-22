@@ -1,0 +1,24 @@
+.projects {
+  position: relative;
+  padding-bottom: 150px;
+
+  background-color: var(--bg-color);
+  color: var(--text-color);
+
+  .projects-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    hr {
+      width: 50%;
+      margin: 6rem 0;
+    }
+
+    .in-progress {
+      margin: 0.83em 0;
+      font-size: 1.5em;
+      font-weight: 700;
+    }
+  }
+}

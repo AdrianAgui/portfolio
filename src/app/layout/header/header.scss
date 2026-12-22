@@ -1,0 +1,59 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 15vh;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  padding: 0 3rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+
+  @media (max-width: 900px) {
+    min-height: 10vh;
+    padding: 0 2rem;
+  }
+
+  .logo {
+    font-size: 64px;
+    font-family: 'Gochi Hand', cursive;
+    font-weight: 300;
+    transform: rotate(-10deg);
+
+    @media (max-width: 900px) {
+      font-size: 54px;
+    }
+
+    a {
+      color: inherit;
+    }
+  }
+
+  .navbar {
+    &-mobile {
+      display: none;
+      @media (max-width: 767px) {
+        display: flex;
+      }
+    }
+  }
+
+  .menu {
+    display: none;
+    @media (min-width: 768px) {
+      display: block;
+    }
+  }
+
+  .options {
+    display: none;
+    align-items: center;
+
+    @media (min-width: 768px) {
+      display: flex;
+    }
+  }
+}
