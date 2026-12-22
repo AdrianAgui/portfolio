@@ -10,7 +10,10 @@ import { Theme } from './symbols';
 })
 export class ThemeDirective implements OnInit {
   private unsubscribe = new Subject();
-  constructor(private _elementRef: ElementRef, private _themeService: ThemeService) {}
+  constructor(
+    private _elementRef: ElementRef,
+    private _themeService: ThemeService
+  ) {}
 
   ngOnInit() {
     const active = this._themeService.getActiveTheme();

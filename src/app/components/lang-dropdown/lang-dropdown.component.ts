@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ViewEncapsulation, ChangeDetectionStrategy } from '@angular/core';
 import { faAngleDown } from '@fortawesome/free-solid-svg-icons';
 import { TranslateService } from '@ngx-translate/core';
 import { LanguageService } from 'src/app/services/language.service';
@@ -11,15 +11,16 @@ import { LanguageService } from 'src/app/services/language.service';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class LangDropdownComponent implements OnInit {
+export class LangDropdownComponent {
   faAngleDown = faAngleDown;
-  currentLang!: string;
 
-  constructor(private readonly translator: TranslateService, private readonly language: LanguageService) {}
+  constructor(
+    private readonly translator: TranslateService,
+    private readonly language: LanguageService
+  ) {}
 
-  ngOnInit(): void {
-    this.currentLang = this.translator.currentLang;
-    this.translator.onLangChange.subscribe((langEvent) => (this.currentLang = langEvent.lang));
+  get currentLang(): string | null {
+    return this.translator.getCurrentLang();
   }
 
   lang(lang: string) {

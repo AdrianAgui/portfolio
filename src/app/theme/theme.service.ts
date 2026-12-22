@@ -8,7 +8,10 @@ const STORAGE_KEY = 'theme';
 export class ThemeService {
   themeChange = new EventEmitter<Theme>();
 
-  constructor(@Inject(THEMES) public themes: Theme[], @Inject(ACTIVE_THEME) public theme: string) {
+  constructor(
+    @Inject(THEMES) public themes: Theme[],
+    @Inject(ACTIVE_THEME) public theme: string
+  ) {
     const saved = readPreference(STORAGE_KEY);
     this.setTheme(this.themes.some((t) => t.name === saved) ? saved! : this.getThemeByHour());
   }
