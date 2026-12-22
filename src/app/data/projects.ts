@@ -37,7 +37,6 @@ export const PROJECTS: readonly Project[] = [
     id: 'pokegen',
     image: { src: 'img/pokegen.png', width: 1885, height: 930 },
     techs: [REACT, NEXTJS, TAILWIND],
-    demo: 'https://pokegen.vercel.app',
     frontend: 'https://github.com/AdrianAgui/pokedex-gen'
   },
   {
