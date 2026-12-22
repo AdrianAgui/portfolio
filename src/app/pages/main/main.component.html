@@ -14,8 +14,10 @@
 
 <app-socials></app-socials>
 
-<a *ngIf="showScroller" href="#" class="link-top">
-  <div class="arrow">
-    <fa-icon [icon]="faArrowUp"></fa-icon>
-  </div>
-</a>
+@if (showScroller) {
+  <a href="#" class="link-top">
+    <div class="arrow">
+      <fa-icon [icon]="faArrowUp"></fa-icon>
+    </div>
+  </a>
+}

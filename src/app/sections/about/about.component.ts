@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 const BIRTH_DATE = { year: 1992, month: 6, day: 22 };
 const CAREER_START_DATE = { year: 2016, month: 8, day: 1 };
@@ -6,7 +6,9 @@ const CAREER_START_DATE = { year: 2016, month: 8, day: 1 };
 @Component({
   selector: 'app-about',
   templateUrl: './about.component.html',
-  styleUrls: ['./about.component.scss']
+  styleUrls: ['./about.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false
 })
 export class AboutComponent {
   age = this.yearsSince(BIRTH_DATE);

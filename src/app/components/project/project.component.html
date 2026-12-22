@@ -1,9 +1,9 @@
 <div #container class="container">
   <div class="block-img row-reverse">
     <div class="badges badges-left">
-      <ng-container *ngFor="let tech of project.techs">
+      @for (tech of project.techs; track tech.title) {
         <img [src]="tech.img" loading="lazy" [alt]="tech.alt" [title]="tech.title" />
-      </ng-container>
+      }
     </div>
 
     <div>
@@ -11,32 +11,32 @@
         <img class="project-image" loading="lazy" [src]="project.image" [alt]="project.nameLabel | translate" />
       </a>
       <div class="buttons">
-        <a *ngIf="project.url" class="buttons__visit" [href]="project.url" target="_blank" rel="noopener">
-          <button>
-            <span>{{ 'projects.buttons.visit' | translate }}</span
-            >&nbsp;
-            <fa-icon [icon]="faLink"></fa-icon>
-          </button>
-        </a>
+        @if (project.url) {
+          <a class="buttons__visit" [href]="project.url" target="_blank" rel="noopener">
+            <button>
+              <span>{{ 'projects.buttons.visit' | translate }}</span>&nbsp;
+              <fa-icon [icon]="faLink"></fa-icon>
+            </button>
+          </a>
+        }
 
         <div class="buttons__code">
-          <ng-container *ngIf="project.repositories?.frontend">
-            <a [href]="project.repositories?.frontend" target="_blank" rel="noopener">
+          @if (project.repositories?.frontend; as url) {
+            <a [href]="url" target="_blank" rel="noopener">
               <button>
                 <span>Frontend</span>&nbsp;
                 <fa-icon [icon]="faCode"></fa-icon>
               </button>
             </a>
-          </ng-container>
-
-          <ng-container *ngIf="project.repositories?.backend">
-            <a [href]="project.repositories?.backend" target="_blank" rel="noopener">
+          }
+          @if (project.repositories?.backend; as url) {
+            <a [href]="url" target="_blank" rel="noopener">
               <button>
                 <span>Backend</span>&nbsp;
                 <fa-icon [icon]="faCode"></fa-icon>
               </button>
             </a>
-          </ng-container>
+          }
         </div>
       </div>
     </div>

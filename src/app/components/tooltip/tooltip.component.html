@@ -1,3 +1,5 @@
-<div *ngIf="label" class="tooltip">
-  <span>{{ label | translate }}</span>
-</div>
+@if (label) {
+  <div class="tooltip">
+    <span>{{ label | translate }}</span>
+  </div>
+}

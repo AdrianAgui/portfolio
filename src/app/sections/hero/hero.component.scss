@@ -1,14 +1,13 @@
 .home {
   position: relative;
   height: 85vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
 
   @media (max-width: 1050px) {
     height: 90vh;
     min-height: 90vh;
   }
-
-  background-color: var(--bg-color);
-  color: var(--text-color);
 
   .content {
     height: 100%;
