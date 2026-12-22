@@ -5,8 +5,7 @@
   top: 150px;
 
   @media (max-width: 900px) {
-    top: auto;
-    bottom: 100px;
+    display: none; // Would cover the text: the contact section has the same links.
   }
 }
 

@@ -2,7 +2,7 @@ export interface Project {
   id: number;
   nameLabel: string;
   descriptionLabel: string;
-  url: string;
+  url?: string;
   image: string;
   techs: Tech[];
   repositories?: Repository;

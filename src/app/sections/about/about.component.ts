@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 
 const BIRTH_DATE = { year: 1992, month: 6, day: 22 };
+const CAREER_START_DATE = { year: 2016, month: 8, day: 1 };
 
 @Component({
   selector: 'app-about',
@@ -8,13 +9,13 @@ const BIRTH_DATE = { year: 1992, month: 6, day: 22 };
   styleUrls: ['./about.component.scss']
 })
 export class AboutComponent {
-  age = this.calculateAge();
+  age = this.yearsSince(BIRTH_DATE);
+  experience = this.yearsSince(CAREER_START_DATE);
 
-  private calculateAge(): number {
+  private yearsSince({ year, month, day }: { year: number; month: number; day: number }): number {
     const today = new Date();
-    const hadBirthday =
-      today.getMonth() + 1 > BIRTH_DATE.month ||
-      (today.getMonth() + 1 === BIRTH_DATE.month && today.getDate() >= BIRTH_DATE.day);
-    return today.getFullYear() - BIRTH_DATE.year - (hadBirthday ? 0 : 1);
+    const currentMonth = today.getMonth() + 1;
+    const anniversaryPassed = currentMonth > month || (currentMonth === month && today.getDate() >= day);
+    return today.getFullYear() - year - (anniversaryPassed ? 0 : 1);
   }
 }

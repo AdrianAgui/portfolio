@@ -56,15 +56,16 @@
     .buttons {
       display: flex;
 
+      @media (max-width: 1100px) {
+        justify-content: center;
+      }
+
       &-justify-end {
         justify-content: flex-end;
       }
 
       &__visit {
         display: block;
-        @media (max-width: 900px) {
-          display: none;
-        }
       }
 
       button {
@@ -81,6 +82,10 @@
         font-family: 'Poppins', Verdana, Geneva, Tahoma, sans-serif;
         color: var(--text-color);
         cursor: pointer;
+
+        @media (max-width: 1100px) {
+          font-size: 14px;
+        }
 
         &::before {
           content: '';
@@ -109,11 +114,6 @@
       &__code {
         @media (max-width: 1100px) {
           display: flex;
-          width: 100%;
-          justify-content: center;
-          button {
-            font-size: 14px;
-          }
         }
       }
     }
@@ -127,6 +127,8 @@
     }
 
     &__title {
+      margin: 0;
+      font-weight: inherit;
       font-family: 'Supermercado One', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
       font-size: 32px;
     }

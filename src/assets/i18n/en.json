@@ -15,22 +15,19 @@
   "home": {
     "contact": "Contact me"
   },
-  "stars": {
-    "like": "Do you like my website?"
-  },
   "about": {
     "title": "About me",
     "whoami": {
       "title": "Who am I?",
-      "text": "Hello! My name is Adrián, but you can call me Adri, I am {{age}} years old and I am passionate about technology, video games and investigate deeply the topics that interest me.<br><br>I consider myself a very curious person who enjoys continuous learning and always likes to be updated on new technologies, especially in the world of web development."
+      "text": "Hello! My name is Adrián, but you can call me Adri. I am {{age}} years old and based in Madrid.<br><br>I am an engineer with {{experience}} years of experience. My background is frontend (Angular, React and TypeScript), and I now ship end to end with Go services and production observability. I work side by side with operations, fleet, legal and product teams, and I use AI coding agents every day.<br><br>I am passionate about technology and video games, and I like digging deep into the topics that interest me."
     },
     "work": {
       "title": "Work Experience",
-      "text": "I have currently been working for 4 years at <b>Cabify</b> as a <b>software engineer</b>. Previously, I worked for 6 years at <b>Aktios Digital Services</b>, a technology consultancy with the position of <b>Senior frontend developer</b>. There I participated in several projects, among the most important an Ecommerce platform for clients such as Consum, Sorli, UVESCO, among others. I also participated in web projects and mobile applications for automotive clients such as Audi, Volkswagen and Suzuki. <br><br> Before that, I worked for 1 year at <b>Sener</b>, an engineering company, on an internal web project on the management and calculations of train catenaries."
+      "text": "<b>Cabify</b>, software engineer since July 2024. I led the engineering side of an EV charging program, with charge detection on vehicle telematics and automated driver reminders. I also move legacy .NET services to Go and build features for the fleet apps in React and Angular.<br><br><b>Vecttor</b> (Cabify group), software engineer from March 2023 to July 2024. I was the sole frontend developer and owner of the fleet operations web app (Angular), and led its architecture and rebrand. I also led the first smart locker system for drivers' car keys.<br><br><b>Aktios Digital Services</b>, senior frontend engineer from August 2016 to March 2023. I built web apps, mobile apps and e-commerce platforms (Angular, Ionic) for clients such as Audi, Volkswagen, Skoda, Suzuki, easyJet holidays, Consum, Sorli and Euromadi."
     },
     "studies": {
       "title": "Studies",
-      "text": "Degree in <b>Computer Engineering</b> at the <b>Autonomous University of Barcelona</b> from 2012 to 2016<br><br> Certificate of Higher Education (HNC) on <b>Administration of Computer Network Systems (ASIX)</b> at IES Sabadell from 2010 to 2012."
+      "text": "<b>Bachelor's Degree in Computer Engineering</b> at the <b>Universitat Autònoma de Barcelona</b>, from 2012 to 2016.<br><br><b>Higher Technician in Networked Systems Administration (ASIX)</b> at IES Sabadell, from 2010 to 2012."
     }
   },
   "projects": {
@@ -41,25 +38,25 @@
     },
     "dummycoin": {
       "title": "Dummycoin",
-      "info": "Project based on blockchain technology which simulates the architecture of Bitcoin, it is a fully functional network with features such as mining blocks, creating transactions and generating wallets, it consists of a frontend part and a backend part."
+      "info": "Project based on blockchain technology that simulates the architecture of Bitcoin. It is a fully functional network with features such as mining blocks, creating transactions and generating wallets, with a frontend and a backend."
     },
     "wallapop": {
       "title": "Wallapop",
-      "info": "Frontend and responsive project based on Wallapop style, it implements functionalities such as: list of products, favorites, search engine, sorting and infinite scroll."
+      "info": "Responsive frontend project based on the Wallapop style. It includes a product list, favorites, search, sorting and infinite scroll."
     },
     "pokegen": {
       "title": "Pokegen",
-      "info": "Frontend and responsive project based on the Pokemon theme, we can capture, train and create our own Pokemon team. Login via github or google, interactive Pokedex and grid of all the pokemons with their information page for each one."
+      "info": "Responsive frontend project based on the Pokemon theme, where you can catch, train and create your own Pokemon team. It has login via GitHub or Google, an interactive Pokedex and a grid of all the Pokemon with an information page for each one."
     },
     "gamerburst": {
       "title": "Gamer burst",
-      "info": "Frontend and responsive project, simulation of an Ecommerce oriented to video games, we can add products to the cart, see a list of video games and the detail of each of them."
+      "info": "Responsive frontend project that simulates a video game e-commerce site. You can browse a list of video games, see the details of each one and add products to the cart."
     }
   },
   "skills": {
     "title": "Skills",
-    "mastered": "Mastered",
-    "learn": "Learning",
+    "main": "Main stack",
+    "other": "Also worked with",
     "tooltip": {
       "javascript": "Javascript",
       "angular": "Angular",
@@ -77,16 +74,21 @@
       "node": "NodeJS",
       "tailwind": "TailwindCSS",
       "vite": "Vite",
-      "reactnative": "React Native"
+      "reactnative": "React Native",
+      "go": "Go"
     }
   },
   "contact": {
     "title": "Get in touch!",
     "name": "Name",
     "mail": "Email",
-    "msg": "Message"
+    "msg": "Message",
+    "send": "Send"
   },
   "footer": {
     "text": "Developed by Adrián Aguirre"
+  },
+  "theme": {
+    "light": "Light theme"
   }
 }

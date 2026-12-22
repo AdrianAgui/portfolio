@@ -10,12 +10,11 @@ import { ThemeService } from 'src/app/theme/theme.service';
 export class DayNightToggleComponent {
   constructor(private readonly themeService: ThemeService) {}
 
+  get isLight(): boolean {
+    return this.themeService.getActiveTheme().name === Themes.LIGHT;
+  }
+
   toggle() {
-    const active = this.themeService.getActiveTheme();
-    if (active.name === Themes.LIGHT) {
-      this.themeService.setTheme(Themes.DARK);
-    } else {
-      this.themeService.setTheme(Themes.LIGHT);
-    }
+    this.themeService.selectTheme(this.isLight ? Themes.DARK : Themes.LIGHT);
   }
 }

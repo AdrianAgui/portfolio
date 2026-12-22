@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { faAngleDown } from '@fortawesome/free-solid-svg-icons';
 import { TranslateService } from '@ngx-translate/core';
+import { LanguageService } from 'src/app/services/language.service';
 
 @Component({
   selector: 'app-lang-dropdown',
@@ -12,7 +13,7 @@ export class LangDropdownComponent implements OnInit {
   faAngleDown = faAngleDown;
   currentLang!: string;
 
-  constructor(private readonly translator: TranslateService) {}
+  constructor(private readonly translator: TranslateService, private readonly language: LanguageService) {}
 
   ngOnInit(): void {
     this.currentLang = this.translator.currentLang;
@@ -20,6 +21,6 @@ export class LangDropdownComponent implements OnInit {
   }
 
   lang(lang: string) {
-    this.translator.use(lang);
+    this.language.select(lang);
   }
 }

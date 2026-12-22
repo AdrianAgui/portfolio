@@ -5,7 +5,6 @@ export const projects: Project[] = [
     id: 4,
     nameLabel: 'projects.gamerburst.title',
     descriptionLabel: 'projects.gamerburst.info',
-    url: 'https://gamer-burst.vercel.app/',
     image: 'assets/img/gamerburst.png',
     techs: [
       { title: 'React', img: 'assets/icons/react.png', alt: 'React' },
@@ -39,7 +38,6 @@ export const projects: Project[] = [
     id: 2,
     nameLabel: 'projects.wallapop.title',
     descriptionLabel: 'projects.wallapop.info',
-    url: 'https://wallapop-frontend-test.vercel.app',
     image: 'assets/img/wallapop.png',
     techs: [
       { title: 'Angular', img: 'assets/icons/angular.png', alt: 'A' },
@@ -56,7 +54,6 @@ export const projects: Project[] = [
     id: 1,
     nameLabel: 'projects.dummycoin.title',
     descriptionLabel: 'projects.dummycoin.info',
-    url: 'https://dummycoin.vercel.app',
     image: 'assets/img/dummycoin.png',
     techs: [
       { title: 'Angular', img: 'assets/icons/angular.png', alt: 'A' },

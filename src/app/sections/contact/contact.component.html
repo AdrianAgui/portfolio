@@ -1,7 +1,7 @@
 <section class="contact">
   <span id="contact" class="navigator"></span>
 
-  <div class="section-title">{{ 'contact.title' | translate }}</div>
+  <h2 class="section-title">{{ 'contact.title' | translate }}</h2>
 
   <div class="socials-container">
     <div class="socials">
@@ -24,26 +24,26 @@
       <form action="https://formsubmit.co/adrianagui9@gmail.com" method="POST">
         <div class="form__row">
           <div class="form__group field">
-            <input type="input" class="form__field" placeholder="Name" name="name" id="name" required />
+            <input type="text" class="form__field" placeholder="Name" name="name" id="name" autocomplete="name" required />
             <label for="name" class="form__label">{{ 'contact.name' | translate }}</label>
           </div>
 
           <div class="form__group field">
-            <input type="input" class="form__field" placeholder="Email" name="email" id="email" required />
+            <input type="email" class="form__field" placeholder="Email" name="email" id="email" autocomplete="email" required />
             <label for="email" class="form__label">{{ 'contact.mail' | translate }}</label>
           </div>
         </div>
 
         <div class="form__row">
           <div class="form__group field">
-            <textarea type="input" class="form__field form__textarea" placeholder="Message" name="message" id="message" required></textarea>
+            <textarea class="form__field form__textarea" placeholder="Message" name="message" id="message" required></textarea>
             <label for="message" class="form__label">{{ 'contact.msg' | translate }}</label>
           </div>
         </div>
 
         <button type="submit">
           <fa-icon [icon]="faPaperPlane"></fa-icon>
-          <span>Send</span>
+          <span>{{ 'contact.send' | translate }}</span>
         </button>
       </form>
     </div>

@@ -1,16 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AppComponent } from './app.component';
-import { InitGuard } from './guards/init.guard';
 
-const routes: Routes = [
-  {
-    path: '',
-    component: AppComponent,
-    canActivate: [InitGuard]
-  },
-  { path: '**', component: AppComponent }
-];
+const routes: Routes = [{ path: '**', component: AppComponent }];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

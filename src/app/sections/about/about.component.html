@@ -1,32 +1,35 @@
 <section class="about">
   <span id="about" class="navigator"></span>
 
-  <div class="section-title">{{ 'about.title' | translate }}</div>
+  <h2 class="section-title">{{ 'about.title' | translate }}</h2>
 
   <div class="content">
     <article class="content__whoiam">
-      <div class="subtitle">{{ 'about.whoami.title' | translate }}</div>
-      <div class="text" [innerHTML]="'about.whoami.text' | translate: { age: age }"></div>
+      <h3 class="subtitle">{{ 'about.whoami.title' | translate }}</h3>
+      <div class="text" [innerHTML]="'about.whoami.text' | translate: { age: age, experience: experience }"></div>
       <img
         loading="lazy"
+        alt=""
         src="assets/img/whoami.png"
       />
     </article>
 
     <article class="content__work">
-      <div class="subtitle">{{ 'about.work.title' | translate }}</div>
+      <h3 class="subtitle">{{ 'about.work.title' | translate }}</h3>
       <div class="text" [innerHTML]="'about.work.text' | translate"></div>
       <img
         loading="lazy"
+        alt=""
         src="assets/img/work.png"
       />
     </article>
 
     <article class="content__studies">
-      <div class="subtitle">{{ 'about.studies.title' | translate }}</div>
+      <h3 class="subtitle">{{ 'about.studies.title' | translate }}</h3>
       <div class="text" [innerHTML]="'about.studies.text' | translate"></div>
       <img
         loading="lazy"
+        alt=""
         src="assets/img/studies.png"
       />
     </article>

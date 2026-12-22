@@ -1,11 +1,11 @@
 <section class="skills">
   <span id="skills" class="navigator"></span>
 
-  <div class="section-title">{{ 'skills.title' | translate }}</div>
+  <h2 class="section-title">{{ 'skills.title' | translate }}</h2>
 
   <div class="skills-container">
     <div class="mastered">
-      <div class="subtitle">{{ 'skills.mastered' | translate }}</div>
+      <h3 class="subtitle">{{ 'skills.main' | translate }}</h3>
       <div class="card">
         <div class="card-inner">
           <div class="card-inner__image">
@@ -19,6 +19,10 @@
           <div class="card-inner__image">
             <img src="assets/icons/typescript.png" loading="lazy" alt="typescript" />
             <app-tooltip [label]="'skills.tooltip.typescript'"></app-tooltip>
+          </div>
+          <div class="card-inner__image">
+            <img src="assets/icons/go.svg" loading="lazy" alt="go" />
+            <app-tooltip [label]="'skills.tooltip.go'"></app-tooltip>
           </div>
           <div class="card-inner__image">
             <img src="assets/icons/html.png" loading="lazy" alt="html" />
@@ -53,7 +57,7 @@
     </div>
 
     <div class="learn">
-      <div class="subtitle">{{ 'skills.learn' | translate }}</div>
+      <h3 class="subtitle">{{ 'skills.other' | translate }}</h3>
       <div class="card">
         <div class="card-inner">
           <div class="card-inner__image">

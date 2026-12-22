@@ -28,7 +28,9 @@
       color: var(--text-color);
 
       .subtitle {
+        margin: 0;
         font-size: 36px;
+        font-weight: inherit;
         justify-self: center;
         text-align: center;
       }

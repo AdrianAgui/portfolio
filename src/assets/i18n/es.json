@@ -12,9 +12,6 @@
     "en": "Inglés",
     "es": "Español"
   },
-  "stars": {
-    "like": "¿Te gusta mi web?"
-  },
   "home": {
     "contact": "Contáctame"
   },
@@ -22,15 +19,15 @@
     "title": "Sobre mí",
     "whoami": {
       "title": "¿Quién soy?",
-      "text": "¡Hola! Me llamo Adrián, pero puedes llamarme Adri, tengo {{age}} años y me apasiona la tecnología, los videojuegos e investigar profundamente los temas que me interesan.<br><br>Me considero una persona muy curiosa la cual disfruta del aprendizaje continuo y siempre me gusta estar actualizado sobre nuevas tecnologías, sobre todo en el mundo del desarrollo web."
+      "text": "¡Hola! Me llamo Adrián, pero puedes llamarme Adri. Tengo {{age}} años y vivo en Madrid.<br><br>Soy ingeniero con {{experience}} años de experiencia. Vengo del frontend (Angular, React y TypeScript) y ahora trabajo de principio a fin, con servicios en Go y observabilidad en producción. Trabajo codo con codo con equipos de operaciones, flota, legal y producto, y uso agentes de IA para programar a diario.<br><br>Me apasionan la tecnología y los videojuegos, y me gusta investigar a fondo los temas que me interesan."
     },
     "work": {
       "title": "Experiencia laboral",
-      "text": "Actualmente llevo 4 años trabajando en <b>Cabify</b> como <b>ingeniero de software</b>. Anteriormente trabajé 6 años en <b>Aktios Digital Services</b>, una consultoría tecnológica con el cargo de <b>desarrollador frontend Senior</b>. Allí participé en varios proyectos, entre los más importantes una plataforma Ecommerce para clientes como Consum, Sorli, UVESCO, entre otros. También participé en proyectos web y aplicaciones móviles para clientes automovilísticos como Audi, Volkswagen y Suzuki. <br><br> Antes de eso trabajé 1 año en <b>Sener</b> una empresa de ingeniería en un proyecto web interno sobre la gestión y cálculos sobre catenarias de trenes."
+      "text": "<b>Cabify</b>, ingeniero de software desde julio de 2024. Lideré la parte técnica de un programa de carga de vehículos eléctricos, con detección de cargas a partir de la telemática y recordatorios automáticos a los conductores. También migro servicios legacy de .NET a Go y desarrollo funcionalidades para las apps de flota en React y Angular.<br><br><b>Vecttor</b> (grupo Cabify), ingeniero de software de marzo de 2023 a julio de 2024. Fui el único desarrollador frontend y responsable de la web de operaciones de flota (Angular), y lideré su arquitectura y su rediseño de marca. También lideré el primer sistema de taquillas inteligentes para las llaves de los coches.<br><br><b>Aktios Digital Services</b>, ingeniero frontend senior de agosto de 2016 a marzo de 2023. Desarrollé webs, aplicaciones móviles y plataformas de e-commerce (Angular, Ionic) para clientes como Audi, Volkswagen, Skoda, Suzuki, easyJet holidays, Consum, Sorli y Euromadi."
     },
     "studies": {
       "title": "Estudios",
-      "text": "Grado en <b>Ingeniería Informática</b> en la <b>Universidad Autónoma de Barcelona</b> del año 2012 al 2016<br><br> Ciclo formativo de grado superior (CFGS) sobre <b>Administración de Sistemas Informáticos en Red (ASIX)</b> en IES Sabadell del año 2010 al 2012."
+      "text": "<b>Grado en Ingeniería Informática</b> en la <b>Universitat Autònoma de Barcelona</b>, de 2012 a 2016.<br><br><b>Técnico superior en Administración de Sistemas Informáticos en Red (ASIX)</b> en IES Sabadell, de 2010 a 2012."
     }
   },
   "projects": {
@@ -41,25 +38,25 @@
     },
     "dummycoin": {
       "title": "Dummycoin",
-      "info": "Proyecto basado en tecnología blockchain el cual simula la arquitectura de Bitcoin, es una red totalmente funcional con características como minar bloques, crear transacciones y generar billeteras, consta de una parte frontend y otra backend."
+      "info": "Proyecto basado en tecnología blockchain que simula la arquitectura de Bitcoin. Es una red totalmente funcional con características como minar bloques, crear transacciones y generar billeteras, con una parte frontend y otra backend."
     },
     "wallapop": {
       "title": "Wallapop",
-      "info": "Proyecto frontend y responsive basado en la estética de Wallapop, implementa funcionalidades como: listado de productos, favoritos, buscador, ordenación y scroll infinito."
+      "info": "Proyecto frontend responsive basado en la estética de Wallapop. Incluye listado de productos, favoritos, buscador, ordenación y scroll infinito."
     },
     "pokegen": {
       "title": "Pokegen",
-      "info": "Proyecto frontend y responsive basado en la temática de Pokemon, podemos capturar, entrenar y crear nuestro propio equipo Pokemon. Login vía github o google, Pokedex interactiva y grid de todos los pokemons con su página de información para cada uno."
+      "info": "Proyecto frontend responsive basado en la temática de Pokémon, donde puedes capturar, entrenar y crear tu propio equipo. Tiene login con GitHub o Google, una Pokédex interactiva y un grid de todos los Pokémon con una página de información para cada uno."
     },
     "gamerburst": {
       "title": "Gamer burst",
-      "info": "Proyecto frontend y responsive, simulación un Ecommerce orientado a videojuegos, podemos añadir productos al carrito ver un listado de videojuegos y el detalle de cada uno de ellos."
+      "info": "Proyecto frontend responsive que simula un e-commerce de videojuegos. Puedes ver el listado de videojuegos, consultar el detalle de cada uno y añadir productos al carrito."
     }
   },
   "skills": {
     "title": "Aptitudes",
-    "mastered": "Dominadas",
-    "learn": "Aprendiendo",
+    "main": "Stack principal",
+    "other": "También he trabajado con",
     "tooltip": {
       "javascript": "Javascript",
       "angular": "Angular",
@@ -77,16 +74,21 @@
       "node": "NodeJS",
       "tailwind": "TailwindCSS",
       "vite": "Vite",
-      "reactnative": "React Native"
+      "reactnative": "React Native",
+      "go": "Go"
     }
   },
   "contact": {
-    "title": "Contáctame!",
+    "title": "¡Contáctame!",
     "name": "Nombre",
     "mail": "Correo electrónico",
-    "msg": "Mensaje"
+    "msg": "Mensaje",
+    "send": "Enviar"
   },
   "footer": {
     "text": "Creado por Adrián Aguirre"
+  },
+  "theme": {
+    "light": "Tema claro"
   }
 }
