@@ -1,6 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component } from '@angular/core';
-import { faArrowDown, faEnvelope, faEnvelopeOpen } from '@fortawesome/free-solid-svg-icons';
+import { faEnvelope, faEnvelopeOpen } from '@fortawesome/free-solid-svg-icons';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { yearsSince } from '../../core/years-since';
@@ -18,7 +18,6 @@ export class Hero {
   protected readonly experience = yearsSince(CAREER_START_DATE);
   /** Keys under `home.tagline` in the translation files, one line each. */
   protected readonly tagline = ['place', 'experience', 'path'];
-  protected readonly faArrowDown = faArrowDown;
   protected readonly faEnvelope = faEnvelope;
   protected readonly faEnvelopeOpen = faEnvelopeOpen;
 }

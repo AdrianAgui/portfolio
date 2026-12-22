@@ -8,24 +8,19 @@
       <span class="type role" style="--n: 25">Forward Deployed Engineer</span>
     </h1>
 
-    <p class="pitch">{{ 'home.pitch' | translate }}</p>
-
     <ul>
       @for (line of tagline; track line) {
         <li>{{ 'home.tagline.' + line | translate: { experience } }}</li>
       }
     </ul>
 
-    <div class="actions">
-      <a class="contact-button" appSectionLink="contact">
-        <span>{{ 'home.contact' | translate }}</span>
-        <span class="icon">
-          <app-icon class="closed" [icon]="faEnvelope" />
-          <app-icon class="opened" [icon]="faEnvelopeOpen" />
-        </span>
-      </a>
-      <a class="work-link" appSectionLink="projects">{{ 'home.work' | translate }} <app-icon [icon]="faArrowDown" /></a>
-    </div>
+    <a class="contact-button" appSectionLink="contact">
+      <span>{{ 'home.contact' | translate }}</span>
+      <span class="icon">
+        <app-icon class="closed" [icon]="faEnvelope" />
+        <app-icon class="opened" [icon]="faEnvelopeOpen" />
+      </span>
+    </a>
   </div>
 
   <div class="photo">

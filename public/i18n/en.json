@@ -13,9 +13,7 @@
     "skip": "Skip to content"
   },
   "home": {
-    "pitch": "I go where the problem is, get to the bottom of it and take the solution all the way to production.",
     "contact": "Contact me",
-    "work": "See my work",
     "tagline": {
       "place": "Based in Madrid",
       "experience": "+ {{experience}} years of experience",

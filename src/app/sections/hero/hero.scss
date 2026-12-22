@@ -108,31 +108,14 @@ h1 {
     typing 0.7s 0.4s steps(var(--n)) backwards;
 }
 
-// What the role means, in one sentence.
-.pitch {
-  max-width: 27em;
-  margin: 24px 0 0;
-  font-size: clamp(19px, 1.9vw, 24px);
-  font-weight: 700;
-  line-height: 1.4;
-  text-wrap: balance;
-}
-
 ul {
-  margin: 22px 0 34px;
+  margin: 28px 0 36px;
   padding: 0;
   list-style: none;
   font-size: clamp(18px, 1.75vw, 22px);
   font-weight: 500;
   line-height: 1.65;
   text-wrap: balance;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
 }
 
 .contact-button {
@@ -202,26 +185,6 @@ ul {
 
   &:active .icon {
     transform: scale(0.95);
-  }
-}
-
-// The quiet option: same look as the other text links of the page.
-.work-link {
-  padding: 10px 0;
-  border-radius: var(--radius-s);
-  font-size: 18px;
-  font-weight: 700;
-  text-decoration-color: var(--accent-color);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 6px;
-
-  app-icon {
-    display: inline-block;
-    transition: transform 0.3s;
-  }
-
-  &:hover app-icon {
-    transform: translateY(4px);
   }
 }
 
@@ -306,13 +269,7 @@ figure {
     }
   }
 
-  // Side by side on a phone.
-  .actions {
-    gap: 12px 18px;
-  }
-
-  .contact-button,
-  .work-link {
+  .contact-button {
     font-size: 17px;
   }
 

@@ -13,9 +13,7 @@
     "skip": "Saltar al contenido"
   },
   "home": {
-    "pitch": "Voy donde está el problema, lo entiendo a fondo y llevo la solución hasta producción.",
     "contact": "Contáctame",
-    "work": "Ver mi trabajo",
     "tagline": {
       "place": "Vivo en Madrid",
       "experience": "+ {{experience}} años de experiencia",
