@@ -52,9 +52,11 @@
   user-select: none;
 }
 
+// Above the monogram, which would otherwise take the taps on phones, where the photo comes first.
 .intro,
 .photo {
   position: relative;
+  z-index: 1;
 }
 
 h1 {
@@ -210,7 +212,7 @@ figure {
   overflow: hidden;
   border-radius: 50%;
 
-  // Light that crosses the picture on hover.
+  // Light that crosses the picture.
   &::before {
     content: '';
     position: absolute;
@@ -223,8 +225,13 @@ figure {
     transform: skewX(-25deg);
   }
 
-  &:hover::before {
+  &.shine::before {
     animation: shine 0.75s;
+  }
+
+  // Once the name and the role are written, so it does not go unnoticed.
+  &.on-load::before {
+    animation-delay: 1.2s;
   }
 
   // The file is a bit wider than tall: cut at the sides, so the circle is a circle.
@@ -286,7 +293,7 @@ figure {
   .photo,
   .stars::before,
   .stars::after,
-  figure:hover::before {
+  figure.shine::before {
     animation: none;
   }
 }

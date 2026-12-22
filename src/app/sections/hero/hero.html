@@ -24,8 +24,8 @@
   </div>
 
   <div class="photo">
-    <figure>
-      <img ngSrc="img/profile.jpg" width="1000" height="925" priority alt="Adrián Aguirre" />
+    <figure [class.shine]="shine()" [class.on-load]="shine() === 'load'" (pointerenter)="shine.set('pointer')" (animationend)="shine.set(null)">
+      <img ngSrc="img/profile.jpg" width="1000" height="925" priority alt="Adrián Aguirre" (load)="shine.set('load')" />
     </figure>
   </div>
 </section>
