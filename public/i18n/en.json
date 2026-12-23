@@ -13,6 +13,7 @@
     "skip": "Skip to content"
   },
   "home": {
+    "name": "Adrian Aguirre",
     "contact": "Contact me",
     "tagline": {
       "place": "Based in Madrid",
@@ -110,7 +111,7 @@
     "wallapop": {
       "title": "Wallapop",
       "image": "Wallapop project, with the photo, name, seller and price of each product, under the search box and the favourites button",
-      "info": "Technical test for a hiring process: a second-hand marketplace styled after Wallapop. Search ignores accents and capitals, products appear as you scroll, and the favourites view is only downloaded when you open it."
+      "info": "Technical test for a hiring process: a second-hand marketplace styled after Wallapop. Products appear as you scroll, and the favourites view is only downloaded when you open it."
     }
   },
   "skills": {
@@ -157,7 +158,7 @@
     "error": "Your message couldn't be sent. What you wrote is still here: try again, or email me at"
   },
   "footer": {
-    "text": "Developed by Adrián Aguirre"
+    "text": "Developed by Adrian Aguirre"
   },
   "theme": {
     "light": "Light theme"

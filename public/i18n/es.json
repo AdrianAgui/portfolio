@@ -13,6 +13,7 @@
     "skip": "Saltar al contenido"
   },
   "home": {
+    "name": "Adrián Aguirre",
     "contact": "Contáctame",
     "tagline": {
       "place": "Vivo en Madrid",
@@ -110,7 +111,7 @@
     "wallapop": {
       "title": "Wallapop",
       "image": "Proyecto Wallapop, con la foto, el nombre, el vendedor y el precio de cada producto, bajo el buscador y el botón de favoritos",
-      "info": "Prueba técnica para un proceso de selección: un mercado de segunda mano con la estética de Wallapop. El buscador ignora tildes y mayúsculas, los productos aparecen al hacer scroll y los favoritos solo se descargan al abrirlos."
+      "info": "Prueba técnica para un proceso de selección: un mercado de segunda mano con la estética de Wallapop. Los productos aparecen al hacer scroll y los favoritos solo se descargan al abrirlos."
     }
   },
   "skills": {

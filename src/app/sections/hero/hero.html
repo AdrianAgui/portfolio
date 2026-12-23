@@ -3,8 +3,10 @@
   <span class="monogram" aria-hidden="true">Æ</span>
 
   <div class="intro">
-    <h1 id="home-title" aria-label="Adrián Aguirre, Forward Deployed Engineer">
-      <span class="name"><span class="letter">Æ</span><span class="type" style="--n: 13">drian Aguirre</span></span>
+    <h1 id="home-title" [attr.aria-label]="('home.name' | translate) + ', Forward Deployed Engineer'">
+      <span class="name"
+        ><span class="letter">Æ</span><span class="type" style="--n: 13">{{ ('home.name' | translate).slice(1) }}</span></span
+      >
       <span class="type role" style="--n: 25">Forward Deployed Engineer</span>
     </h1>
 
@@ -25,7 +27,7 @@
 
   <div class="photo">
     <figure [class.shine]="shine()" [class.on-load]="shine() === 'load'" (pointerenter)="shine.set('pointer')" (animationend)="shine.set(null)">
-      <img ngSrc="img/profile.jpg" width="1000" height="925" priority alt="Adrián Aguirre" (load)="shine.set('load')" />
+      <img ngSrc="img/profile.jpg" width="1000" height="925" priority [alt]="'home.name' | translate" (load)="shine.set('load')" />
     </figure>
   </div>
 </section>

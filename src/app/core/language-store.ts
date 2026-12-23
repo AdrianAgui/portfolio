@@ -25,6 +25,7 @@ export class LanguageStore {
   constructor() {
     effect(() => {
       this.document.documentElement.lang = this.current() ?? DEFAULT_LANGUAGE;
+      this.document.title = `${this.translate.instant('home.name')} | Forward Deployed Engineer`;
     });
   }
 

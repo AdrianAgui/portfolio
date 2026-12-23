@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, computed, ElementRef, inject, input, signal, viewChild, viewChildren } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, ElementRef, inject, input, output, signal, viewChild, viewChildren } from '@angular/core';
 import { faAngleDown, faCheck } from '@fortawesome/free-solid-svg-icons';
 import { TranslatePipe } from '@ngx-translate/core';
 
@@ -25,6 +25,7 @@ export class LangPicker {
 
   /** Opens the list over the button, for the bottom of the screen. */
   readonly above = input(false);
+  readonly selected = output();
 
   protected readonly languages = LANGUAGES;
   protected readonly names = LANGUAGE_NAMES;
@@ -42,6 +43,7 @@ export class LangPicker {
   protected select(language: Language): void {
     this.store.select(language);
     this.close();
+    this.selected.emit();
   }
 
   protected onKeydown(event: KeyboardEvent): void {

@@ -253,7 +253,7 @@ figure {
   }
 }
 
-// One column on the margin of the page. The photo opens it, small, so the first screen holds everything.
+// One column on the margin of the page. The photo opens it, centered and small, so the first screen holds everything.
 @media (max-width: 760px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
@@ -267,7 +267,6 @@ figure {
 
   .photo {
     order: -1;
-    justify-self: start;
     width: 148px;
 
     &::before {
